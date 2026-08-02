@@ -1,12 +1,12 @@
 # 🏠 StayNest
 
-StayNest is a modern rental property management platform that connects property owners with tenants. Owners can list and manage rental properties, tenants can browse and book available homes, and administrators can oversee the platform through a dedicated dashboard.
+StayNest is a modern rental property booking and management platform that connects property owners with tenants. Owners can list and manage rental properties, tenants can browse and book available homes, and administrators can oversee the platform through a dedicated dashboard.
 
 ---
 
 ## 🚀 Live Demo
 
-* **Client:** https://staynest-six.vercel.app
+* **Live:** https://staynest-six.vercel.app
 * **Server:** https://github.com/diponkorroy064-max/StayNest-Server
 
 ---
