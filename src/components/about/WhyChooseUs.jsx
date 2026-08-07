@@ -31,9 +31,10 @@ const features = [
     }
 ];
 
+
 export default function WhyChooseUs() {
     return (
-        <section className="py-20 bg-pink-50">
+        <section className="py-15 bg-base-100">
             <div className="container mx-auto px-5">
 
                 <div className="text-center mb-14">
@@ -46,7 +47,6 @@ export default function WhyChooseUs() {
                 </div>
 
                 <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-
                     {features.map((item, index) => (
                         <motion.div
                             key={index}
@@ -55,8 +55,7 @@ export default function WhyChooseUs() {
                             whileInView={{ opacity: 1, y: 0 }}
                             transition={{ delay: index * .2 }}
                             viewport={{ once: true }}
-                            className="bg-white p-8 rounded-3xl shadow"
-                        >
+                            className="bg-base-200 p-8 rounded-3xl shadow border border-gray-400">
                             <item.icon className="w-12 h-12 text-pink-500 mb-5" />
 
                             <h3 className="text-xl font-semibold mb-3">

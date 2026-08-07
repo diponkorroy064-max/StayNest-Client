@@ -70,7 +70,7 @@ export default function AllPropertiesPage() {
 
                 {/* Header */}
                 <div className="text-center md:text-left border-b border-base-300 pb-6">
-                    <h1 className="text-3xl md:text-4xl font-extrabold mt-20">Explore Accommodations</h1>
+                    <h1 className="text-3xl md:text-4xl font-extrabold">Explore Accommodations</h1>
                     <p className="text-sm text-neutral-500 mt-2">Find and filter through verified rental properties contextually.</p>
                 </div>
 

@@ -2,10 +2,10 @@ import AboutHero from "@/components/about/AboutHero";
 import OurStory from "@/components/about/OurStory";
 import MissionVision from "@/components/about/MissionVision";
 import WhyChooseUs from "@/components/about/WhyChooseUs";
-// import Achievements from "@/components/about/Achievements";
 import TeamSection from "@/components/about/TeamSection";
-import AboutCTA from "@/components/about/AboutCTA";
-// import HowItWorks from "@/components/about/HowItWorks";
+import Achievements from "@/components/about/Achievements";
+import HowItWorks from "@/components/about/HowItWorks";
+import CTASection from "@/components/about/CTASection";
 
 
 export default function AboutPage() {
@@ -15,11 +15,10 @@ export default function AboutPage() {
             <OurStory />
             <MissionVision />
             <WhyChooseUs />
-            {/* <Achievements /> */}
+            <Achievements />
             <TeamSection />
-            {/* <HowItWorks /> */}
-            {/* <CTASection /> */}
-            <AboutCTA></AboutCTA>
+            <HowItWorks />
+            <CTASection />
        </div>
     );
 }

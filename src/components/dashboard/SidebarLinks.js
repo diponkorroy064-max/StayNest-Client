@@ -14,7 +14,7 @@ export const sidebarLinks = {
         },
         {
             name: "My Bookings",
-            href: "/dashboard/tenant/myBookings",
+            href: "/dashboard/tenant/my-bookings",
             icon: Home,
         },
         {
@@ -37,12 +37,12 @@ export const sidebarLinks = {
         },
         {
             name: "Add Property",
-            href: "/dashboard/owner/addProperty",
+            href: "/dashboard/owner/add-property",
             icon: PlusCircle,
         },
         {
             name: "My Properties",
-            href: "/dashboard/owner/myProperties",
+            href: "/dashboard/owner/my-properties",
             icon: Home,
         },
         {

@@ -104,7 +104,7 @@ export default function ContactPage() {
             </section>
 
             {/* FAQ */}
-            <section className="max-w-5xl mx-auto pb-20">
+            <section className="max-w-5xl mx-auto pb-10">
 
                 <h2 className="text-4xl font-black text-center mb-10">
                     Frequently Asked Questions
@@ -149,11 +149,11 @@ export default function ContactPage() {
                     </div>
 
                 </div>
-
             </section>
             
+
             {/* map */}
-            <section className="max-w-7xl mx-auto px-4 py-16">
+            <section className="max-w-7xl mx-auto px-4 py-10">
                 <div className="bg-base-100 rounded-3xl shadow-lg overflow-hidden border border-base-300">
                     <iframe
                         src="https://maps.google.com/maps?q=Dhaka%2C%20Bangladesh&t=&z=13&ie=UTF8&iwloc=&output=embed"

@@ -1,27 +1,25 @@
 "use client";
-
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 const team = [
     {
         name: "John Smith",
         role: "Founder",
-        image:
-            "https://randomuser.me/api/portraits/men/32.jpg",
+        image: "https://images.unsplash.com/photo-1604822064782-86b012c1a8f7",
     },
     {
         name: "Sarah Wilson",
         role: "Marketing",
-        image:
-            "https://randomuser.me/api/portraits/women/44.jpg",
+        image: "https://media.istockphoto.com/id/2209000782/photo/portrait-of-happy-businesswomen-wearing-yellow-shirt-with-arms-crossed.jpg",
     },
     {
         name: "David Brown",
         role: "Property Manager",
-        image:
-            "https://randomuser.me/api/portraits/men/15.jpg",
+        image: "https://media.istockphoto.com/id/1364917563/photo/businessman-smiling-with-arms-crossed-on-white-background.jpg",
     },
 ];
+
 
 export default function TeamSection() {
     return (
@@ -47,11 +45,11 @@ export default function TeamSection() {
                             whileInView={{ opacity: 1 }}
                             transition={{ delay: index * .2 }}
                             viewport={{ once: true }}
-                            className="bg-pink-50 rounded-3xl overflow-hidden shadow"
-                        >
-                            <img
+                            className="bg-pink-50 rounded-3xl overflow-hidden shadow">
+                            <Image width={400} height={400}
+                                alt={member.name}
                                 src={member.image}
-                                className="w-full h-80 object-cover"
+                                className="w-full h-80"
                             />
 
                             <div className="p-6 text-center">
