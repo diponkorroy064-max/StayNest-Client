@@ -18,7 +18,7 @@ export default function AllUsersPage() {
         try {
             setLoading(true);
             const data = await getUsers();
-            console.log(data);
+            // console.log("users from admin users page", data);
             setUsers(data);
         } catch (err) {
             toast.error(err.message);
@@ -90,7 +90,7 @@ export default function AllUsersPage() {
                                     <td>{user.email}</td>
 
                                     <td>
-                                        <span className={`badge ${user?.role==='tenant'? 'badge-primary' : user.role==='owner'?'badge-secondary':'badge-success'}`}>
+                                        <span className={`badge badge-outline ${user?.role==='tenant'? 'badge-primary' : user.role==='owner'?'badge-secondary':'badge-success'}`}>
                                             {user.role}
                                         </span>
                                     </td>

@@ -21,14 +21,19 @@ const links = [
         title: "About",
         href: "/about",
     },
+    {
+        title: "Contact",
+        href: "/contact",
+    }
 ];
 
 
 export default function Navbar() {
     const { data, isPending } = authClient.useSession();
-    // console.log("data in navbar", data);
-    // console.log(data?.user);
+    console.log("data in navbar", data);
+    console.log("user in navbar", data?.user);
     const user = data?.user;
+
 
     return (
         <header className="container mx-auto z-200 border-b bg-base-100/80 backdrop-blur-xl">

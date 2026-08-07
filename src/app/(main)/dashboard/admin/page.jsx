@@ -21,7 +21,7 @@ export default function AdminHomePage() {
         };
         fetchAnalytics();
     }, []);
-    console.log("stats", stats);
+    // console.log("stats", stats);
 
 
     if (loading) {
