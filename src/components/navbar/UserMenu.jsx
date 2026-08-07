@@ -3,6 +3,7 @@ import { authClient } from "@/lib/auth-client";
 import { Avatar, Button } from "@heroui/react";
 import Link from "next/link";
 
+
 export default function UserMenu({ user }) {
     // console.log("user from usermenu", user);
 
@@ -31,6 +32,7 @@ export default function UserMenu({ user }) {
                 <h3 className="text-sm font-semibold text-gray-800">
                     {user?.name || "User"}
                 </h3>
+                <p className="text-sm text-gray-500">{user?.role}</p>
             </div>
 
             <Button onClick={async () => await authClient.signOut()}>Logout</Button>

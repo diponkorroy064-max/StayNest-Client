@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Search } from "lucide-react";
 import Link from "next/link";
 
+
 export default function Banner() {
     return (
         <section className="container mx-auto relative min-h-screen flex items-center py-10 z-10"

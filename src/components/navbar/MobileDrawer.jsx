@@ -14,7 +14,7 @@ export default function MobileDrawer({ links }) {
         <div className="relative">
             {/* Menu button */}
             <Button isIconOnly variant="light" onPress={() => setIsOpen(!isOpen)}>
-                <Bars />
+                <Bars size={20}/>
             </Button>
 
             {/* Overlay (click outside to close) */}
@@ -26,7 +26,12 @@ export default function MobileDrawer({ links }) {
             )}
 
             {/* Dropdown menu */}
-            <div className={`absolute right-0 top-6 mt-2 w-48 rounded-xl shadow-lg z-50 bg-white border border-gray-200 transform transition-all duration-200 origin-top-left ${isOpen ? "scale-100 opacity-100" : "scale-95 opacity-0 pointer-events-none"}`}>
+            <div
+                className={`fixed top-20 left-0 w-full bg-blue-50 border border-gray-200 shadow-xl z-500 transform transition-all duration-300 ${isOpen
+                        ? "translate-y-0 opacity-100"
+                        : "-translate-y-4 opacity-0 pointer-events-none"
+                    }`}
+            >
                 {links.map((link) => {
                     const isActive = pathname === link.href;
 

@@ -36,7 +36,7 @@ export default function Navbar() {
 
 
     return (
-        <header className="container mx-auto z-200 border-b bg-base-100/80 backdrop-blur-xl">
+        <header className="fixed top-0 left-0 w-full z-9999 bg-base-100 border-b">
             <div className="container mx-auto flex h-20 items-center justify-between px-4">
 
                 <Logo />

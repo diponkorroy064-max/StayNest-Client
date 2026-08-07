@@ -5,6 +5,7 @@ import { toast } from "react-toastify";
 import { getPropertiesData } from "@/lib/api/properties";
 import PropertyCard from "@/components/home/PropertyCard";
 
+
 export default function AllPropertiesPage() {
     const [properties, setProperties] = useState([]);
     const [filteredProperties, setFilteredProperties] = useState([]);
@@ -69,7 +70,7 @@ export default function AllPropertiesPage() {
 
                 {/* Header */}
                 <div className="text-center md:text-left border-b border-base-300 pb-6">
-                    <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight">Explore Accommodations</h1>
+                    <h1 className="text-3xl md:text-4xl font-extrabold mt-20">Explore Accommodations</h1>
                     <p className="text-sm text-neutral-500 mt-2">Find and filter through verified rental properties contextually.</p>
                 </div>
 
@@ -94,8 +95,7 @@ export default function AllPropertiesPage() {
                         <select
                             value={selectedType}
                             onChange={(e) => setSelectedType(e.target.value)}
-                            className="select select-bordered w-full rounded-xl focus:outline-primary font-medium"
-                        >
+                            className="select select-bordered w-full rounded-xl focus:outline-primary font-medium">
                             <option value="">All Structural Types</option>
                             {propertyTypes.map((t) => (
                                 <option key={t} value={t}>{t}</option>
@@ -119,8 +119,7 @@ export default function AllPropertiesPage() {
                     <button
                         type="button"
                         onClick={handleReset}
-                        className="btn btn-outline btn-neutral rounded-xl w-full flex items-center gap-2 normal-case font-bold h-12"
-                    >
+                        className="btn btn-outline btn-neutral rounded-xl w-full flex items-center gap-2 normal-case font-bold h-12">
                         <RefreshCw className="w-4 h-4" /> Reset Filters
                     </button>
                 </div>
