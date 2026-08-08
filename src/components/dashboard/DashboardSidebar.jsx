@@ -2,10 +2,12 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { LogOut, Menu, X } from "lucide-react";
 import { sidebarLinks } from "./SidebarLinks";
 import Logo from "../navbar/Logo";
 import DashboardNavbar from "./DashboardNavbar";
+import { Button } from "@heroui/react";
+import { authClient } from "@/lib/auth-client";
 
 
 export default function DashboardSidebar({ role = "admin", user }) {
@@ -68,6 +70,14 @@ export default function DashboardSidebar({ role = "admin", user }) {
                             </Link>
                         );
                     })}
+
+                    <Button className="w-full justify-start px-5 rounded-xl mt-5" color="danger" variant="danger"
+                        onPress={async () => {
+                            await authClient.signOut();
+                        }}>
+                        <LogOut className="mr-2" />
+                        Logout
+                    </Button>
                 </nav>
             </aside>
         </>

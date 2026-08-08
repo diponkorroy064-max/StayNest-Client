@@ -3,7 +3,7 @@ import { LayoutDashboard, Home, PlusCircle, Users, User, Heart, CreditCard, Clip
 export const sidebarLinks = {
     tenant: [
         {
-            name: "Home",
+            name: "Dashboard",
             href: "/dashboard/tenant",
             icon: LayoutDashboard,
         },
@@ -31,7 +31,7 @@ export const sidebarLinks = {
 
     owner: [
         {
-            name: "Home",
+            name: "Dashboard",
             href: "/dashboard/owner",
             icon: LayoutDashboard,
         },
@@ -59,7 +59,7 @@ export const sidebarLinks = {
 
     admin: [
         {
-            name: "Home",
+            name: "Dashboard",
             href: "/dashboard/admin",
             icon: LayoutDashboard,
         },

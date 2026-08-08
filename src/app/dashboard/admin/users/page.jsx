@@ -2,14 +2,20 @@
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import Image from "next/image";
-import { getUsers } from "@/lib/api/users";
 import { Avatar } from "@heroui/react";
+import ChangeUserRoleModal from "@/components/admin/users/ChangeUserRoleModal";
+import DeleteUserModal from "@/components/admin/users/DeleteUserModal";
+import { getUsers } from "@/lib/api/users";
 
 
 export default function AllUsersPage() {
 
     const [users, setUsers] = useState([]);
     const [loading, setLoading] = useState(true);
+
+    const [selectedUser, setSelectedUser] = useState(null);
+    const [roleModalOpen, setRoleModalOpen] = useState(false);
+    const [deleteModalOpen, setDeleteModalOpen] = useState(false);
 
     useEffect(() => {
         fetchUsers();
@@ -102,13 +108,15 @@ export default function AllUsersPage() {
                                 <td className="hidden md:table-cell ">{user.createdAt?.slice(0, 10)}</td>
 
                                 <td className="flex flex-col md:flex-row gap-2">
-                                    <button className="btn btn-xs btn-primary">
-                                        Change Role
-                                    </button>
+                                    <ChangeUserRoleModal
+                                        user={user}
+                                        onSuccess={fetchUsers}
+                                    />
 
-                                    <button className="btn btn-xs btn-error">
-                                        Delete
-                                    </button>
+                                    <DeleteUserModal
+                                        user={user}
+                                        onSuccess={fetchUsers}
+                                    />
                                 </td>
                             </tr>
                         ))}
@@ -118,3 +126,4 @@ export default function AllUsersPage() {
         </div>
     );
 }
+

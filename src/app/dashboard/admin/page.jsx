@@ -59,7 +59,7 @@ export default function AdminHomePage() {
                             <div>
                                 <p>Total Users</p>
                                 <h2 className="text-3xl font-bold">
-                                    {stats.totalUsers}
+                                    {stats?.totalUsers || 0}
                                 </h2>
                             </div>
                         </div>
@@ -71,7 +71,7 @@ export default function AdminHomePage() {
                             <div>
                                 <p>Total Properties</p>
                                 <h2 className="text-3xl font-bold">
-                                    {stats.totalProperties}
+                                    {stats?.totalProperties}
                                 </h2>
                             </div>
                         </div>
@@ -83,7 +83,7 @@ export default function AdminHomePage() {
                             <div>
                                 <p>Total Bookings</p>
                                 <h2 className="text-3xl font-bold">
-                                    {stats.recentBookings?.length}
+                                    {stats?.recentBookings?.length}
                                 </h2>
                             </div>
                         </div>
@@ -95,7 +95,7 @@ export default function AdminHomePage() {
                             <div>
                                 <p>Total Revenue</p>
                                 <h2 className="text-3xl font-bold">
-                                    ৳ {stats.totalRevenue}
+                                    ৳ {stats?.totalRevenue}
                                 </h2>
                             </div>
                         </div>
@@ -107,7 +107,7 @@ export default function AdminHomePage() {
                             <div>
                                 <p>Approved Properties</p>
                                 <h2 className="text-3xl font-bold">
-                                    {stats.approvedProperties}
+                                    {stats?.approvedProperties}
                                 </h2>
                             </div>
                         </div>
@@ -119,7 +119,7 @@ export default function AdminHomePage() {
                             <div>
                                 <p>Pending Properties</p>
                                 <h2 className="text-3xl font-bold">
-                                    {stats.pendingProperties}
+                                    {stats?.pendingProperties}
                                 </h2>
                             </div>
                         </div>
@@ -152,7 +152,7 @@ export default function AdminHomePage() {
                                 </thead>
 
                                 <tbody>
-                                    {stats.recentBookings.map((booking) => (
+                                    {stats?.recentBookings.map((booking) => (
                                         <tr key={booking._id}>
                                             <td>
                                                 <span className="font-bold">{booking.tenantName || "User"}</span>
@@ -192,7 +192,7 @@ export default function AdminHomePage() {
                                 </thead>
 
                                 <tbody>
-                                    {stats.recentUsers.map((user) => (
+                                    {stats?.recentUsers.map((user) => (
                                         <tr key={user._id}>
                                             <td><span className="font-bold text-md">{user.name}</span>
                                                 <p className="md:hidden text-sm">{user.email}</p>

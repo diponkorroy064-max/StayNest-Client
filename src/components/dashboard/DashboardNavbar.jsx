@@ -7,8 +7,8 @@ import { Avatar } from "@heroui/react";
 export default function DashboardNavbar({ user, role, setOpen }) {
     const dashboardTitle = role === "admin" ? "Admin Dashboard" : role === "owner" ? "Owner Dashboard" : "Tenant Dashboard";
 
-    console.log("user in dashboard navbar", user);
-    console.log("role in dashboard navbar", role);
+    // console.log("user in dashboard navbar", user);
+    // console.log("role in dashboard navbar", role);
 
     return (
         <header className="sticky top-0 z-40 bg-base-100 border-b border-base-content/20 shadow-sm md:ml-72">

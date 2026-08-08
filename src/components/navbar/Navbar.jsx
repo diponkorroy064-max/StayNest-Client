@@ -30,8 +30,8 @@ const links = [
 
 export default function Navbar() {
     const { data, isPending } = authClient.useSession();
-    console.log("data in navbar", data);
-    console.log("user in navbar", data?.user);
+    // console.log("data in navbar", data);
+    // console.log("user in navbar", data?.user);
     const user = data?.user;
 
 

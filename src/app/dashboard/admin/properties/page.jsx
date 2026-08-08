@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { Building2, CheckCircle, XCircle, Trash2 } from "lucide-react";
+import { Building2, CheckCircle, XCircle, Trash2, Edit2Icon } from "lucide-react";
 import { toast } from "react-toastify";
 import { getPropertiesData } from "@/lib/api/properties";
 
@@ -10,6 +10,7 @@ import { getPropertiesData } from "@/lib/api/properties";
 //     updatePropertyStatus,
 //     deletePropertyByAdmin,
 // } from "@/lib/api/properties";
+
 
 export default function AdminPropertiesPage() {
     const [properties, setProperties] = useState([]);
@@ -32,6 +33,7 @@ export default function AdminPropertiesPage() {
     useEffect(() => {
         fetchProperties();
     }, []);
+
 
     const handleStatusUpdate = async (id, status) => {
         // try {
@@ -113,13 +115,7 @@ export default function AdminPropertiesPage() {
                                     <td>
                                         <div className="flex items-center gap-3">
 
-                                            <Image
-                                                src={property.images?.[0]}
-                                                alt={property.title}
-                                                width={50}
-                                                height={50}
-                                                className="rounded-lg object-cover"
-                                            />
+                                            <Image src={property.images?.[0]} alt={property.title} width={50} height={50} className="rounded-lg object-cover"/>
 
                                             <div>
                                                 <h3 className="font-bold">
@@ -134,13 +130,8 @@ export default function AdminPropertiesPage() {
                                                     {property.ownerEmail}
                                                 </p>
                                             </div>
-
                                         </div>
                                     </td>
-
-                                    {/* <td>
-                                        {property.ownerEmail}
-                                    </td> */}
 
                                     <td>
                                         {property.location}
@@ -151,33 +142,15 @@ export default function AdminPropertiesPage() {
                                     </td>
 
                                     <td>
-
-                                        <span
-                                            className={`badge ${property.status === "Approved"
-                                                    ? "badge-success"
-                                                    : property.status === "Rejected"
-                                                        ? "badge-error"
-                                                        : "badge-warning"
-                                                }`}
-                                        >
+                                        <span className={`badge ${property.status === "Approved" ? "badge-success" : property.status === "Rejected" ? "badge-error" : "badge-warning"}`}>
                                             {property.status}
                                         </span>
-
                                     </td>
 
                                     <td>
-
                                         <div className="flex gap-2">
 
-                                            <button
-                                                onClick={() =>
-                                                    handleStatusUpdate(
-                                                        property._id,
-                                                        "Approved"
-                                                    )
-                                                }
-                                                className="btn btn-success btn-sm"
-                                            >
+                                            <button onClick={() => handleStatusUpdate( property._id, "Approved")} className="btn btn-success btn-sm">
                                                 <CheckCircle size={16} />
                                             </button>
 
@@ -195,10 +168,21 @@ export default function AdminPropertiesPage() {
 
                                             <button
                                                 onClick={() =>
+                                                    handleStatusUpdate(
+                                                        property._id,
+                                                        "Rejected"
+                                                    )
+                                                }
+                                                className="btn btn-warning btn-sm"
+                                            >
+                                                <Edit2Icon size={16} />
+                                            </button>
+
+                                            <button
+                                                onClick={() =>
                                                     handleDelete(property._id)
                                                 }
-                                                className="btn btn-outline btn-error btn-sm"
-                                            >
+                                                className="btn btn-outline btn-error btn-sm">
                                                 <Trash2 size={16} />
                                             </button>
 
