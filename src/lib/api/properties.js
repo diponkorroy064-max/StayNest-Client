@@ -61,5 +61,3 @@ export const updateProperty = async (id, updatedData) => {
     return await res.json();
 };
 
-
-// 

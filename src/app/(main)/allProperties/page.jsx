@@ -23,6 +23,7 @@ export default function AllPropertiesPage() {
             try {
                 setLoading(true);
                 const data = await getPropertiesData();
+                // console.log("data from all properties page", data);
                 setProperties(data || []);
                 setFilteredProperties(data || []);
             } catch (err) {

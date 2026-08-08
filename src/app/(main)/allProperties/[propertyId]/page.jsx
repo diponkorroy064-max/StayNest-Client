@@ -11,6 +11,7 @@ import { useSession } from "@/lib/auth-client";
 import Image from "next/image";
 import { addFavouriteProperty } from "@/lib/api/favourites";
 import { getPropertyReviews, submitReview } from "@/lib/api/review";
+import AddFavouriteDialog from "@/components/property-details/AddFavouriteDialog";
 
 
 export default function PropertyDetailsPrivatePage() {
@@ -34,6 +35,7 @@ export default function PropertyDetailsPrivatePage() {
             try {
                 setLoading(true);
                 const propertyData = await getPropertyId(propertyId);
+                console.log("propertyData from property details page", propertyData);
                 const reviewsData = await getPropertyReviews(propertyId);
                 setProperty(propertyData);
                 setReviews(reviewsData);
@@ -47,29 +49,8 @@ export default function PropertyDetailsPrivatePage() {
     }, [propertyId]);
 
 
-    const handleFavoriteRegistration = async (property) => {
-        const submitFavInfo = {
-            ...property,
-            propertyId,
-            currentUserEmail: currentUser?.email
-        }
-        // console.log(submitFavInfo);
-
-        try {
-            await addFavouriteProperty(submitFavInfo);
-            toast.success("Successfully added to your favourite list.");
-        } 
-        catch (err) {
-            console.error(err);
-            toast.error(err.message);
-        }
-    };
-
-
     const handleBookingConfirmation = async (bookingDetails) => {
         // console.log('bookingDetails', bookingDetails);
-
-       
     };
 
     
@@ -80,7 +61,6 @@ export default function PropertyDetailsPrivatePage() {
             propertyId,
             name: currentUser.name,
             email: currentUser.email,
-            reviewDate: new Date().toLocaleDateString("en-US"),
             ...reviewFormData,
         };
         // console.log('contextDoc', contextDoc);
@@ -93,10 +73,12 @@ export default function PropertyDetailsPrivatePage() {
             toast.error("Already exiest your Review");
         }
     };
+    // console.log("reviews", reviews);
 
 
     if (loading) return <div className="min-h-screen flex items-center justify-center"><span className="loading loading-spinner loading-lg text-primary"></span></div>;
     if (!property) return null;
+
 
     return (
         <div className="min-h-screen bg-base-200 py-8 px-4 md:px-8 text-base-content">
@@ -104,13 +86,18 @@ export default function PropertyDetailsPrivatePage() {
 
                 {/* Main Cover Showcase Header */}
                 <div className="card bg-base-100 overflow-hidden border border-base-300 shadow-xl rounded-3xl">
-                    <figure className="h-96 relative w-full bg-neutral-900">
-                        <Image height={500} width={500} src={property.images?.[0] || "https://images.unsplash.com/photo-1564013799919-ab600027ffc6"} alt={property.title} className="w-full h-full object-cover" />
 
-                        <button onClick={()=>handleFavoriteRegistration(property)} className="btn btn-circle btn-lg absolute top-4 right-4 bg-base-100/80 backdrop-blur border-none hover:bg-primary hover:text-white transition-colors text-error shadow-md">
-                            <Heart className="w-6 h-6 fill-current" />
-                        </button>
-                    </figure>
+                    <div className="h-96 relative w-full">
+                        <Image height={500} width={500} src={property.images?.[0] || "https://images.unsplash.com/photo-1564013799919-ab600027ffc6"} alt={property.title} className="w-full h-full object-cover rounded-xl border border-gray-300" />
+
+                        {/* Favourite Components */}
+                        <div className="absolute right-4 top-4 z-20">
+                            <AddFavouriteDialog
+                                property={property}
+                                user={currentUser}
+                            />
+                        </div>
+                    </div>
 
                     <div className="card-body p-6 md:p-8 space-y-4">
                         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">

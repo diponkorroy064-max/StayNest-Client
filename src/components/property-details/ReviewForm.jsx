@@ -25,8 +25,7 @@ export default function ReviewForm({ onSubmit }) {
                     <select
                         value={rating}
                         onChange={(e) => setRating(e.target.value)}
-                        className="select select-bordered rounded-xl font-bold"
-                    >
+                        className="select select-bordered rounded-xl font-bold">
                         <option value="5">⭐⭐⭐⭐⭐ 5 Stars</option>
                         <option value="4">⭐⭐⭐⭐ 4 Stars</option>
                         <option value="3">⭐⭐⭐ 3 Stars</option>

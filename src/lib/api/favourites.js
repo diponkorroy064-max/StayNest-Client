@@ -12,6 +12,7 @@ export const addFavouriteProperty = async (data) => {
     if (!res.ok) {
         throw new Error("Property already exists in your favourites.");
     }
+    console.log("response from add favourite",res);
     return await res.json();
 }
 
