@@ -1,15 +1,12 @@
 "use client";
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { Building2, CheckCircle, XCircle, Trash2, Edit2Icon } from "lucide-react";
+import { Building2, CheckCircle, XCircle } from "lucide-react";
 import { toast } from "react-toastify";
-import { getPropertiesData } from "@/lib/api/properties";
-
-// import {
-//     getAllProperties,
-//     updatePropertyStatus,
-//     deletePropertyByAdmin,
-// } from "@/lib/api/properties";
+import { getAllProperties, updatePropertyStatus } from "@/lib/api/admin/admin";
+import DeletePropertyModal from "@/components/admin/properties/DeletePropertyModal";
+import { GrView } from "react-icons/gr";
+import Link from "next/link";
 
 
 export default function AdminPropertiesPage() {
@@ -20,7 +17,7 @@ export default function AdminPropertiesPage() {
         try {
             setLoading(true);
 
-            const data = await getPropertiesData();
+            const data = await getAllProperties();
 
             setProperties(data);
         } catch (err) {
@@ -35,37 +32,24 @@ export default function AdminPropertiesPage() {
     }, []);
 
 
-    const handleStatusUpdate = async (id, status) => {
-        // try {
-        //     await updatePropertyStatus(id, status);
+    const handleStatusUpdate = async (id, status, rejectionFeedback = "") => {
+        try {
+            const data = await updatePropertyStatus(id, status, rejectionFeedback);
 
-        //     setProperties((prev) =>
-        //         prev.map((item) =>
-        //             item._id === id
-        //                 ? { ...item, status }
-        //                 : item
-        //         )
-        //     );
+            setProperties((prev) => prev.map((property) => property._id === id ? {
+                ...property,
+                status: data.status,
+                rejectionFeedback: data.rejectionFeedback || "",
+            } : property)
+            );
 
-        //     toast.success(`Property ${status}`);
-        // } catch (err) {
-        //     toast.error(err.message);
-        // }
+            toast.success(data.message);
+        } catch (error) {
+            toast.error(error.message);
+        }
     };
 
-    const handleDelete = async (id) => {
-        // try {
-        //     await deletePropertyByAdmin(id);
 
-        //     setProperties((prev) =>
-        //         prev.filter((item) => item._id !== id)
-        //     );
-
-        //     toast.success("Property deleted");
-        // } catch (err) {
-        //     toast.error(err.message);
-        // }
-    };
 
     if (loading) {
         return (
@@ -75,7 +59,7 @@ export default function AdminPropertiesPage() {
         );
     }
 
-    
+
     return (
         <div className="space-y-6">
 
@@ -98,24 +82,23 @@ export default function AdminPropertiesPage() {
 
                         <thead>
                             <tr>
-                                <th>Property</th>
+                                <th className="text-center">Property</th>
                                 {/* <th>Owner</th> */}
                                 <th>Location</th>
-                                <th>Rent</th>
-                                <th>Status</th>
-                                <th>Actions</th>
+                                <th className="text-center">Rent</th>
+                                <th className="text-center">Status</th>
+                                <th className="text-center">Actions</th>
                             </tr>
                         </thead>
 
                         <tbody>
-
                             {properties.map((property) => (
                                 <tr key={property._id}>
 
                                     <td>
                                         <div className="flex items-center gap-3">
 
-                                            <Image src={property.images?.[0]} alt={property.title} width={50} height={50} className="rounded-lg object-cover"/>
+                                            <Image src={property.images?.[0]} alt={property.title} width={50} height={50} className="rounded-lg object-cover" />
 
                                             <div>
                                                 <h3 className="font-bold">
@@ -150,56 +133,43 @@ export default function AdminPropertiesPage() {
                                     <td>
                                         <div className="flex gap-2">
 
-                                            <button onClick={() => handleStatusUpdate( property._id, "Approved")} className="btn btn-success btn-sm">
-                                                <CheckCircle size={16} />
-                                            </button>
+                                            {/* Approved btn */}
+                                            {property?.status !== "Approved" && (
+                                                <button onClick={() => handleStatusUpdate(property._id, "Approved")} className="btn btn-success btn-sm">
+                                                    <CheckCircle size={16} />
+                                                </button>)}
 
-                                            <button
-                                                onClick={() =>
-                                                    handleStatusUpdate(
-                                                        property._id,
-                                                        "Rejected"
-                                                    )
-                                                }
-                                                className="btn btn-error btn-sm"
-                                            >
-                                                <XCircle size={16} />
-                                            </button>
+                                            {/* Rejected btn */}
+                                            {property?.status !== "Rejected" && (
+                                                <button onClick={() => handleStatusUpdate(property._id, "Rejected")} className="btn btn-error btn-sm">
+                                                    <XCircle size={16} />
+                                                </button>
+                                            )}
 
-                                            <button
-                                                onClick={() =>
-                                                    handleStatusUpdate(
-                                                        property._id,
-                                                        "Rejected"
-                                                    )
-                                                }
-                                                className="btn btn-warning btn-sm"
-                                            >
-                                                <Edit2Icon size={16} />
-                                            </button>
+                                            {/* ---details button--- */}
+                                            <Link href={`/allProperties/${property._id}`} className="btn btn-info btn-sm">
+                                                <GrView size={16} />
+                                            </Link>
 
-                                            <button
-                                                onClick={() =>
-                                                    handleDelete(property._id)
-                                                }
-                                                className="btn btn-outline btn-error btn-sm">
-                                                <Trash2 size={16} />
-                                            </button>
-
+                                            {/* delete modal */}
+                                            <DeletePropertyModal
+                                                property={property}
+                                                onSuccess={(deletedId) => {
+                                                    setProperties((prev) =>
+                                                        prev.filter(
+                                                            (item) => item._id !== deletedId
+                                                        )
+                                                    );
+                                                }}
+                                            />
                                         </div>
-
                                     </td>
                                 </tr>
                             ))}
-
                         </tbody>
-
                     </table>
-
                 </div>
-
             </div>
-
         </div>
     );
 }

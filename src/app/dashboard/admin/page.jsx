@@ -1,5 +1,5 @@
 "use client";
-import { getAdminAnalytics } from "@/lib/api/admin";
+import { getAdminAnalytics } from "@/lib/api/admin/admin";
 import { Users, Building2, CalendarDays, BadgeCheck, Clock3, Wallet, TrendingUp } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -169,7 +169,7 @@ export default function AdminHomePage() {
                         </div>
                     </div>
 
-                    
+
                     {/* Recent Users */}
                     <div className="bg-base-100 rounded-xl shadow border border-base-300">
 

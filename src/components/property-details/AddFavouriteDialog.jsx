@@ -3,7 +3,7 @@ import { useState } from "react";
 import { AlertDialog, Button } from "@heroui/react";
 import { Heart } from "lucide-react";
 import { toast } from "react-toastify";
-import { addFavouriteProperty } from "@/lib/api/favourites";
+import { addFavouriteProperty } from "@/lib/api/all-properties/favourites";
 
 export default function AddFavouriteDialog({ property, user }) {
     const [isOpen, setIsOpen] = useState(false);

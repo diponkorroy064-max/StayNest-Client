@@ -3,8 +3,8 @@ import { useEffect, useState } from "react";
 import { Modal, Button, Input, TextField, Label, Surface } from "@heroui/react";
 import { toast } from "react-toastify";
 import { Edit } from "lucide-react";
-import { updateProperty } from "@/lib/api/properties";
 import { useRouter } from "next/navigation";
+import { updateProperty } from "@/lib/api/owner/owner";
 
 
 export default function UpdatePropertyModal({ property }) {

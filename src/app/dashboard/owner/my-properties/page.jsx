@@ -3,10 +3,10 @@ import React, { useEffect, useState } from "react";
 import { Edit, Building2, MapPin, DollarSign, RefreshCw } from "lucide-react";
 import { toast } from "react-toastify";
 import { useSession } from "@/lib/auth-client";
-import { getPropertyByEmail } from "@/lib/api/properties";
 import Image from "next/image";
 import { DeletePropertyModal } from "@/components/owner/myProperties/DeletePropertyModal";
 import UpdatePropertyModal from "@/components/owner/myProperties/UpdatePropertyModal";
+import { getPropertyByEmail } from "@/lib/api/owner/owner";
 
 
 export default function OwnerPropertiesTable() {

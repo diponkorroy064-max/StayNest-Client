@@ -3,8 +3,8 @@ import React, { useEffect, useState } from "react";
 import { Home, Calendar, Wallet, Heart, ArrowUpRight, CheckCircle2, AlertCircle, } from "lucide-react";
 import { toast } from "react-toastify";
 import { useSession } from "@/lib/auth-client";
-import { getFavouritesByEmail } from "@/lib/api/favourites";
-import { getBookingsByEmail } from "@/lib/api/booking";
+import { getFavouritesByEmail } from "@/lib/api/all-properties/favourites";
+import { getBookingsByEmail } from "@/lib/api/all-properties/booking";
 
 
 export default function TenantDashboardHome() {

@@ -3,8 +3,8 @@ import React, { useEffect, useState } from "react";
 import { FileCheck, Mail, Phone, Calendar, User, Check, X, ShieldAlert } from "lucide-react";
 import { toast } from "react-toastify";
 import { useSession } from "@/lib/auth-client";
-import { getAnalyticsByEmail } from "@/lib/api/analytics";
-import { updateBookingStatus } from "@/lib/api/booking";
+import { updateBookingStatus } from "@/lib/api/all-properties/booking";
+import { getAnalyticsByEmail } from "@/lib/api/owner/owner";
 
 
 export default function BookingRequestsPage() {
@@ -66,7 +66,7 @@ export default function BookingRequestsPage() {
         );
     }
 
-    
+
     return (
         <div className="min-h-screen text-base-content">
             <div className="max-w-6xl mx-auto space-y-6">
@@ -145,7 +145,7 @@ export default function BookingRequestsPage() {
                                                 </div>
                                             </td>
 
-                                            
+
                                             {/* Interaction Actions */}
                                             <td className="py-4">
                                                 {req.bookingStatus === "Approved" ? (

@@ -3,8 +3,7 @@ import React, { useEffect, useState } from "react";
 import { BarChart3, Wallet, Users, Home, TrendingUp, ArrowUpRight, DollarSign } from "lucide-react";
 import { toast } from "react-toastify";
 import { useSession } from "@/lib/auth-client";
-import { getPropertyByEmail } from "@/lib/api/properties";
-import { getAnalyticsByEmail } from "@/lib/api/analytics";
+import { getAnalyticsByEmail, getPropertyByEmail } from "@/lib/api/owner/owner";
 
 
 export default function OwnerDashboardAnalytics() {

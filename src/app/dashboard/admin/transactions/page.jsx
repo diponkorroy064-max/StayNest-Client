@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import {CreditCard, Search, CalendarDays, Wallet} from "lucide-react";
+import { getBookings } from "@/lib/api/all-properties/booking";
 // import { getTransactions } from "@/lib/api/booking";
 
 
@@ -12,7 +13,8 @@ export default function AdminTransactionsPage() {
     useEffect(() => {
         const fetchTransactions = async () => {
             try {
-                const data = await getTransactions();
+                // const data = await getTransactions();
+                const data = await getBookings();
                 setTransactions(data);
             } catch (error) {
                 console.log(error);
@@ -102,7 +104,7 @@ export default function AdminTransactionsPage() {
                     <input
                         type="text"
                         className="grow"
-                        placeholder="Search transaction..."
+                        placeholder="Search by title, tenant name, owner name..."
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                     />
@@ -147,7 +149,7 @@ export default function AdminTransactionsPage() {
                                     </td>
 
                                     <td>
-                                        {item.tenantName}
+                                        {item?.tenantName}
                                     </td>
 
                                     <td>
@@ -155,7 +157,7 @@ export default function AdminTransactionsPage() {
                                     </td>
 
                                     <td className="font-bold text-primary">
-                                        ৳ {item.payAmount || item.amount}
+                                        ৳ {item.payAmount || item.amount || item.rentAmount}
                                     </td>
 
                                     <td>

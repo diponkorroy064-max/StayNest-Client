@@ -9,7 +9,7 @@ import {
     ListBox,
 } from "@heroui/react";
 import { UserCog } from "lucide-react";
-import { updateUserRole } from "@/lib/api/admin";
+import { updateUserRole } from "@/lib/api/admin/admin";
 
 export default function ChangeUserRoleModal({ user, onSuccess }) {
     const [open, setOpen] = useState(false);

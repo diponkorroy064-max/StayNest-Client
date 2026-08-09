@@ -1,4 +1,4 @@
-import { getPropertiesData } from "@/lib/api/properties";
+import { getPropertiesData } from "@/lib/api/all-properties/properties";
 import PropertyCard from "./PropertyCard";
 
 export default async function FeaturedProperties() {

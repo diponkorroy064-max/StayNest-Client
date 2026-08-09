@@ -1,5 +1,5 @@
 "use client";
-import { deleteProperty } from "@/lib/api/properties";
+import { deleteProperty } from "@/lib/api/owner/owner";
 import { AlertDialog, Button } from "@heroui/react";
 import { Trash2 } from "lucide-react";
 import { toast } from "react-toastify";

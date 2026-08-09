@@ -1,9 +1,11 @@
 "use client";
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { CalendarDays, Search, CheckCircle, XCircle, Eye, Home, CreditCard, User } from "lucide-react";
-import { getBookings } from "@/lib/api/booking";
+import { CalendarDays, Search, CheckCircle, XCircle, Eye, Home, CreditCard, User, CalendarHeartIcon } from "lucide-react";
+import { getBookings } from "@/lib/api/all-properties/booking";
 import { toast } from "react-toastify";
+import { updatePropertyBookingStatus } from "@/lib/api/admin/admin";
+import Link from "next/link";
 
 export default function AdminAllBookingsPage() {
     const [search, setSearch] = useState("");
@@ -26,9 +28,10 @@ export default function AdminAllBookingsPage() {
     }, []);
 
 
+    // -----------Filter bookings based on search term---
     const filteredBookings = bookings.filter((booking) => {
-        const propertyTerm = typeof booking.property === 'object' ? booking.property?.name : booking.property;
-        const tenantTerm = typeof booking.tenant === 'object' ? booking.tenant?.name : booking.tenant;
+        const propertyTerm = typeof booking.title === 'object' ? booking.title?.name : booking.title;
+        const tenantTerm = typeof booking.tenantName === 'object' ? booking.tenantName?.name : booking.tenantName;
 
         return (
             (propertyTerm?.toLowerCase() || "").includes(search.toLowerCase()) ||
@@ -36,7 +39,9 @@ export default function AdminAllBookingsPage() {
             (booking.email?.toLowerCase() || "").includes(search.toLowerCase())
         );
     });
-    // console.log('bookings', bookings);
+    // console.log('bookings in admin booking page', bookings);
+    // console.log('filteredBookings in admin booking page', filteredBookings);
+
 
     const bookingBadge = (status) => {
         switch (status) {
@@ -52,9 +57,34 @@ export default function AdminAllBookingsPage() {
             case "Paid": return "badge badge-success";
             case "Pending": return "badge badge-warning";
             case "Refunded": return "badge badge-info";
-            default: return "badge";
+            default: return "badge badge-error";
         }
     };
+
+
+    const handlePropertyBookingStatus = async (propertyId, bookingStatus) => {
+        try {
+            await updatePropertyBookingStatus(propertyId, bookingStatus);
+            toast.success(bookingStatus === "Booked" ? "Property marked as booked" : "Property marked as available"
+            );
+
+            // Update frontend booking list if needed---
+            setBookings((prev) =>
+                prev.map((booking) => booking.propertyId === propertyId ? {
+                    ...booking,
+                    propertyBookingStatus: bookingStatus,
+                }
+                    : booking
+                )
+            );
+
+        } catch (error) {
+            toast.error(
+                error.message || "Failed to update property status"
+            );
+        }
+    };
+
 
     if (loading) {
         return (
@@ -68,8 +98,8 @@ export default function AdminAllBookingsPage() {
     return (
         <div className="min-h-screen">
 
-            {/* Header */}
-            <div className="bg-base-100 rounded-3xl border border-base-300 p-6 shadow-sm mb-6 flex justify-between items-center">
+            {/* ---Header--- */}
+            <div className="bg-base-100 rounded-3xl border border-base-300 p-6 shadow-sm mb-6 flex justify-between items-center flex-wrap gap-3">
                 <div>
                     <h1 className="text-3xl font-black flex items-center gap-3">
                         <CalendarDays className="text-primary" />
@@ -84,7 +114,7 @@ export default function AdminAllBookingsPage() {
                 </div>
             </div>
 
-            {/* Statistics */}
+            {/* ---Statistics--- */}
             <div className="grid md:grid-cols-4 gap-5 mb-6">
                 <div className="bg-base-100 rounded-2xl p-5 border border-base-300 shadow-sm">
                     <p className="text-neutral-500 font-medium text-sm">Total</p>
@@ -108,15 +138,13 @@ export default function AdminAllBookingsPage() {
                 <div className="bg-base-100 rounded-2xl p-5 border border-base-300 shadow-sm">
                     <p className="text-neutral-500 font-medium text-sm">Revenue</p>
                     <h2 className="text-3xl font-black text-primary mt-1">
-                        ৳{bookings
-                            .filter((b) => b.paymentStatus === "Paid") // Fixed logic check here
-                            .reduce((sum, b) => sum + (Number(b.amount) || 0), 0)}
+                        ৳{bookings.filter((b) => b.paymentStatus === "Paid").reduce((sum, b) => sum + (Number(b.amount) || 0), 0)}
                     </h2>
                 </div>
             </div>
 
-            
-            {/* Search */}
+
+            {/* ---Search--- */}
             <div className="bg-base-100 rounded-2xl border border-base-300 p-4 shadow-sm mb-6">
                 <label className="input input-bordered flex items-center gap-2 rounded-xl">
                     <Search size={18} className="text-neutral-400" />
@@ -130,7 +158,7 @@ export default function AdminAllBookingsPage() {
                 </label>
             </div>
 
-            {/* Table */}
+            {/* ---Table--- */}
             <div className="bg-base-100 rounded-3xl border border-base-300 overflow-hidden shadow-sm">
                 {filteredBookings.length === 0 ? (
                     <div className="p-10 text-center text-neutral-400 font-semibold">
@@ -143,7 +171,6 @@ export default function AdminAllBookingsPage() {
                                 <tr>
                                     <th>Property</th>
                                     <th>Tenant</th>
-                                    <th>Date</th>
                                     <th>Amount</th>
                                     <th>Booking</th>
                                     <th>Payment</th>
@@ -152,10 +179,6 @@ export default function AdminAllBookingsPage() {
                             </thead>
                             <tbody>
                                 {filteredBookings.map((booking) => {
-                                    // // Safeguard string extracts for rendering safely
-                                    const displayProperty = typeof booking.property === 'object' ? booking.property?.name : booking.property;
-                                    const displayTenant = typeof booking.tenant === 'object' ? booking.tenant?.name : booking.tenant;
-
                                     return (
                                         <tr key={booking._id} className="hover">
                                             <td>
@@ -172,18 +195,18 @@ export default function AdminAllBookingsPage() {
 
                                                     <div>
                                                         <div className="font-bold text-sm md:text-base">
-                                                            {displayProperty || "N/A"}
+                                                            {booking?.title || "N/A"}
                                                         </div>
                                                         <div className="text-xs text-neutral-500 flex items-center gap-1 mt-0.5">
-                                                            <Home size={13} />
-                                                            Property
+                                                            <CalendarHeartIcon size={13} />
+                                                            {booking.bookingDate || "N/A"}
                                                         </div>
                                                     </div>
                                                 </div>
                                             </td>
 
                                             <td>
-                                                <div className="font-semibold flex items-center gap-2 text-sm">
+                                                <div className="font-bold flex items-center gap-2 text-sm">
                                                     <User size={15} className="text-neutral-400" />
                                                     {booking?.tenantName || "Unknown"}
                                                 </div>
@@ -192,12 +215,10 @@ export default function AdminAllBookingsPage() {
                                                 </div>
                                             </td>
 
-                                            <td className="text-sm">{booking.bookingDate || "N/A"}</td>
-
                                             <td>
                                                 <div className="font-bold text-primary flex items-center gap-1 text-sm">
                                                     <CreditCard size={15} />
-                                                    ৳{booking.amount}
+                                                    ৳{booking.amount || booking.payAmount || booking.rentAmount}
                                                 </div>
                                             </td>
 
@@ -214,16 +235,30 @@ export default function AdminAllBookingsPage() {
                                             </td>
 
                                             <td>
-                                                <div className="flex justify-center gap-2">
-                                                    <button className="btn btn-xs md:btn-sm btn-primary btn-square" title="View Details">
-                                                        <Eye size={16} />
-                                                    </button>
-                                                    <button className="btn btn-xs md:btn-sm btn-success btn-square" title="Approve">
-                                                        <CheckCircle size={16} />
-                                                    </button>
-                                                    <button className="btn btn-xs md:btn-sm btn-error btn-square" title="Cancel">
-                                                        <XCircle size={16} />
-                                                    </button>
+                                                <div className="flex justify-start gap-2">
+                                                    <Link href={`/allProperties/${booking?.propertyId}`}>
+                                                        <button className="btn btn-xs md:btn-sm btn-primary btn-square" title="View Details">
+                                                            <Eye size={16} />
+                                                        </button>
+                                                    </Link>
+
+                                                    {booking.bookingStatus !== "Confirmed" ? (
+                                                        <button
+                                                            onClick={() =>
+                                                                handlePropertyBookingStatus(
+                                                                    booking.propertyId,
+                                                                    "Available"
+                                                                )
+                                                            }
+                                                            className="btn btn-sm btn-success">
+                                                            Available
+                                                        </button>
+                                                    ) : (
+                                                        <button onClick={() => handlePropertyBookingStatus(booking.propertyId, "Booked")}
+                                                            className="btn btn-sm btn-warning">
+                                                            Mark as Booked
+                                                        </button>
+                                                    )}
                                                 </div>
                                             </td>
                                         </tr>
@@ -237,3 +272,4 @@ export default function AdminAllBookingsPage() {
         </div>
     );
 }
+

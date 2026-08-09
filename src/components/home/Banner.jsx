@@ -6,7 +6,7 @@ import Link from "next/link";
 
 export default function Banner() {
     return (
-        <section className="container mx-auto relative min-h-screen flex items-center py-10 z-10"
+        <section className="relative min-h-screen flex items-center py-10 z-10"
             style={{
                 backgroundImage:
                     "url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6')",

@@ -6,11 +6,11 @@ import { toast } from "react-toastify";
 import ReviewCard from "@/components/property-details/ReviewCard";
 import ReviewForm from "@/components/property-details/ReviewForm";
 import BookingModal from "@/components/property-details/BookingModal";
-import { getPropertyId } from "@/lib/api/properties";
+import { getPropertyId } from "@/lib/api/all-properties/properties";
 import { useSession } from "@/lib/auth-client";
 import Image from "next/image";
-import { addFavouriteProperty } from "@/lib/api/favourites";
-import { getPropertyReviews, submitReview } from "@/lib/api/review";
+import { addFavouriteProperty } from "@/lib/api/all-properties/favourites";
+import { getPropertyReviews, submitReview } from "@/lib/api/all-properties/review";
 import AddFavouriteDialog from "@/components/property-details/AddFavouriteDialog";
 
 
@@ -29,13 +29,14 @@ export default function PropertyDetailsPrivatePage() {
     const [isBookModalOpen, setIsBookModalOpen] = useState(false);
     const [processingBooking, setProcessingBooking] = useState(false);
 
+    
     useEffect(() => {
         if (!propertyId) return;
         const fetchAllData = async () => {
             try {
                 setLoading(true);
                 const propertyData = await getPropertyId(propertyId);
-                console.log("propertyData from property details page", propertyData);
+                // console.log("propertyData from property details page", propertyData);
                 const reviewsData = await getPropertyReviews(propertyId);
                 setProperty(propertyData);
                 setReviews(reviewsData);
@@ -53,7 +54,7 @@ export default function PropertyDetailsPrivatePage() {
         // console.log('bookingDetails', bookingDetails);
     };
 
-    
+
     const handleReviewSubmit = async (reviewFormData) => {
         // console.log('reviewFormData', reviewFormData);
 
@@ -156,7 +157,7 @@ export default function PropertyDetailsPrivatePage() {
                 </div>
 
                 {/* Extracted Booking Flow System Modal Wrapper */}
-                
+
             </div>
         </div>
     );

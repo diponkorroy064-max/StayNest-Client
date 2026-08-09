@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import { Calendar, DollarSign, RefreshCw, BookmarkCheck, MapPin } from "lucide-react";
 import { toast } from "react-toastify";
 import { useSession } from "@/lib/auth-client";
-import { getBookingsByEmail } from "@/lib/api/booking";
+import { getBookingsByEmail } from "@/lib/api/all-properties/booking";
 
 
 export default function TenantBookingsPage() {
@@ -122,7 +122,7 @@ export default function TenantBookingsPage() {
                                             {/* Amount Paid Column */}
                                             <td>
                                                 <div className="font-black text-primary flex items-center">
-                                                   ৳ {book.rentAmount  || book.payAmount  || "0"}
+                                                    ৳ {book.rentAmount || book.payAmount || "0"}
                                                 </div>
                                             </td>
 

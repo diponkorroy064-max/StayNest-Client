@@ -5,7 +5,8 @@ import Image from "next/image";
 import { Avatar } from "@heroui/react";
 import ChangeUserRoleModal from "@/components/admin/users/ChangeUserRoleModal";
 import DeleteUserModal from "@/components/admin/users/DeleteUserModal";
-import { getUsers } from "@/lib/api/users";
+import { getUsers } from "@/lib/api/admin/admin";
+
 
 
 export default function AllUsersPage() {

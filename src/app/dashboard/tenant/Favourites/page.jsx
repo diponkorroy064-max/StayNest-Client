@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import { HeartCrack, MapPin, DollarSign, RefreshCw, Building } from "lucide-react";
 import { toast } from "react-toastify";
 import Image from "next/image";
-import { getFavouritesByEmail, removeFromFavorites } from "@/lib/api/favourites";
+import { getFavouritesByEmail, removeFromFavorites } from "@/lib/api/all-properties/favourites";
 import { useSession } from "@/lib/auth-client";
 
 

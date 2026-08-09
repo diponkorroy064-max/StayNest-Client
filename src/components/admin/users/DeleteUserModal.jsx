@@ -3,7 +3,7 @@ import { AlertDialog, Button } from "@heroui/react";
 import { TrashBin } from "@gravity-ui/icons";
 import { useState } from "react";
 import { toast } from "react-toastify";
-import { deleteUser } from "@/lib/api/admin";
+import { deleteUser } from "@/lib/api/admin/admin";
 
 
 export default function DeleteUserModal({ user, onSuccess }) {

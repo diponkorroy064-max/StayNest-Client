@@ -1,24 +1,6 @@
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL
 
-export const getPropertiesData = async () => {
-    const res = await fetch(`${BASE_URL}/api/properties`);
-    if (!res.ok) {
-        throw new Error("Failed to fetch properties");
-    }
-    const data = await res.json();
-    return data;
-}
-
-export const getPropertyId = async (id) => {
-    const res = await fetch(`${BASE_URL}/api/properties/${id}`);
-
-    if (!res.ok) {
-        throw new Error("Failed to fetch property");
-    }
-    return res.json();
-};
-
-
+// get property by email in owner....
 export const getPropertyByEmail = async (email) => {
     const res = await fetch(`${BASE_URL}/properties/byEmail?email=${email}`);
     const data = await res.json();
@@ -60,4 +42,17 @@ export const updateProperty = async (id, updatedData) => {
     }
     return await res.json();
 };
+
+
+export const getAnalyticsByEmail = async (email) => {
+    const res = await fetch(`${BASE_URL}/analytics?email=${email}`);
+
+    const data = await res.json();
+    // console.log('analytics data', data);
+
+    if (!res.ok) {
+        throw new Error(data.message);
+    }
+    return data;
+}
 

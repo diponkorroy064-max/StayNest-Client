@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { Search, SlidersHorizontal, RefreshCw, DollarSign } from "lucide-react";
 import { toast } from "react-toastify";
-import { getPropertiesData } from "@/lib/api/properties";
+import { getPropertiesData } from "@/lib/api/all-properties/properties";
 import PropertyCard from "@/components/home/PropertyCard";
 
 
@@ -70,13 +70,24 @@ export default function AllPropertiesPage() {
             <div className="max-w-7xl mx-auto space-y-8">
 
                 {/* Header */}
-                <div className="text-center md:text-left border-b border-base-300 pb-6">
-                    <h1 className="text-3xl md:text-4xl font-extrabold">Explore Accommodations</h1>
-                    <p className="text-sm text-neutral-500 mt-2">Find and filter through verified rental properties contextually.</p>
+                <div className="flex justify-between items-center flex-wrap gap-3 border-b border-gray-300 pb-6">
+                    <div className="text-center md:text-left">
+                        <h1 className="text-3xl md:text-4xl font-extrabold">
+                            Explore Accommodations
+                        </h1>
+
+                        <p className="text-sm text-neutral-500 mt-2">
+                            Find and filter through verified rental properties contextually.
+                        </p>
+                    </div>
+
+                    <div className="text-sm md:text-3xl font-extrabold border border-gray-900 p-3 md:p-5 rounded-md shadow bg-base-300">
+                        Total Property: {filteredProperties.length}
+                    </div>
                 </div>
 
                 {/* Search Layout Grid Filter Controller */}
-                <div className="bg-base-100 p-5 rounded-2xl shadow-md border border-base-300 grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+                <div className="bg-base-100 p-5 rounded-2xl shadow-md border border-gray-300 grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
 
                     {/* Search Field */}
                     <div className="form-control w-full md:col-span-1">

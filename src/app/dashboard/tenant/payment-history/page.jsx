@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import { History, Calendar, DollarSign, RefreshCw, FileText, CheckCircle2, ShieldCheck } from "lucide-react";
 import { toast } from "react-toastify";
 import { useSession } from "@/lib/auth-client";
-import { getBookingsByEmail } from "@/lib/api/booking";
+import { getBookingsByEmail } from "@/lib/api/all-properties/booking";
 
 
 export default function TenantBookingHistoryPage() {
@@ -46,7 +46,7 @@ export default function TenantBookingHistoryPage() {
         );
     }
 
-    
+
     return (
         <div className="text-base-content">
             <div className="max-w-5xl mx-auto space-y-6">

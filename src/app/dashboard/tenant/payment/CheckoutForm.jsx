@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import { PaymentElement, useStripe, useElements } from "@stripe/react-stripe-js";
-import { saveBookingInfo } from "@/lib/api/booking";
+import { saveBookingInfo } from "@/lib/api/all-properties/booking";
 import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
 import { useSession } from "@/lib/auth-client";
