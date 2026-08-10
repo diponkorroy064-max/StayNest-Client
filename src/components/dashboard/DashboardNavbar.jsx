@@ -17,7 +17,7 @@ export default function DashboardNavbar({ user, role, setOpen }) {
 
                 {/* Left */}
                 <div className="flex items-center gap-3">
-                    <Link href="/" className="inline-flex items-center gap-2 rounded-md border border-base-300 bg-base-100 px-4 py-2 text-sm font-semibold text-base-content shadow-sm transition hover:bg-base-200">
+                    <Link href="/" className="inline-flex items-center gap-2 rounded-md border border-base-300 hover:border-gray-900 bg-base-100 px-4 py-2 text-sm font-semibold text-base-content shadow-sm transition hover:bg-base-200">
                         <ArrowLeft size={18} />
                         <span>Back to Home</span>
                     </Link>

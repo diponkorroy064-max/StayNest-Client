@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { FaStar, FaQuoteLeft } from "react-icons/fa";
 
 const reviews = [
@@ -8,7 +9,7 @@ const reviews = [
         id: 1,
         name: "Sarah Ahmed",
         role: "Apartment Renter",
-        image: "https://i.pravatar.cc/150?img=32",
+        image: "https://i.pravatar.cc/150",
         rating: 5,
         review:
             "StayNest made finding my apartment incredibly easy. The property details were accurate, and the booking process was smooth from start to finish.",
@@ -17,7 +18,7 @@ const reviews = [
         id: 2,
         name: "John Williams",
         role: "Business Traveler",
-        image: "https://i.pravatar.cc/150?img=12",
+        image: "https://i.pravatar.cc/150",
         rating: 5,
         review:
             "I booked a short-term stay within minutes. The property was exactly as shown, and customer support was always available when needed.",
@@ -26,7 +27,7 @@ const reviews = [
         id: 3,
         name: "Nusrat Jahan",
         role: "Property Owner",
-        image: "https://i.pravatar.cc/150?img=45",
+        image: "https://i.pravatar.cc/150",
         rating: 5,
         review:
             "Listing my property on StayNest has been a wonderful experience. Managing bookings is simple, and I've reached many genuine renters.",
@@ -35,7 +36,7 @@ const reviews = [
 
 export default function CustomerReviews() {
     return (
-        <section className="py-20 bg-base-200">
+        <section className="py-20 bg-base-100">
             <div className="max-w-7xl mx-auto px-5">
                 {/* Section Heading */}
                 <div className="max-w-2xl mx-auto text-center mb-14">
@@ -76,7 +77,7 @@ export default function CustomerReviews() {
 
                             {/* User */}
                             <div className="flex items-center gap-4">
-                                <img
+                                <Image width={100} height={100}
                                     src={review.image}
                                     alt={review.name}
                                     className="w-16 h-16 rounded-full object-cover border-2 border-primary"
@@ -99,7 +100,7 @@ export default function CustomerReviews() {
 
                             {/* Review */}
                             <p className="mt-5 text-default-500 leading-7">
-                                "{review.review}"
+                                {review.review}
                             </p>
                         </motion.div>
                     ))}

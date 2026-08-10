@@ -84,7 +84,7 @@ export default function RecentlyAddedProperties() {
                     </div>
 
                     <Link
-                        href="/properties"
+                        href="/allProperties"
                         className="btn btn-outline rounded-xl mt-4">
                         View All Properties
                     </Link>

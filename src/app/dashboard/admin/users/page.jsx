@@ -46,7 +46,7 @@ export default function AllUsersPage() {
 
 
     return (
-        <div className="bg-base-100 rounded-xl shadow">
+        <div className="bg-base-100 rounded-xl shadow border gorder-gray-400">
 
             <div className="p-5 border-b">
                 <h2 className="text-2xl font-bold">

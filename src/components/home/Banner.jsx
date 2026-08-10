@@ -8,8 +8,7 @@ export default function Banner() {
     return (
         <section className="relative min-h-screen flex items-center py-10 z-10"
             style={{
-                backgroundImage:
-                    "url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6')",
+                backgroundImage:"url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6')",
                 backgroundSize: "cover",
                 backgroundPosition: "center",
             }}>
@@ -54,7 +53,7 @@ export default function Banner() {
                     </motion.p>
 
                     {/* Search Filter */}
-                    <motion.div
+                    {/* <motion.div
                         initial={{ opacity: 0, y: 40 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: .8 }}
@@ -82,7 +81,7 @@ export default function Banner() {
                                 Search
                             </button>
                         </div>
-                    </motion.div>
+                    </motion.div> */}
 
                     {/* Buttons */}
                     <motion.div
@@ -96,13 +95,14 @@ export default function Banner() {
                             </button>
                         </Link>
 
-                        <Link href={'/'}>
+                        <Link href={'/allProperties'}>
                             <button className="btn btn-outline btn-lg text-white border-white hover:text-black">
                                 List Your Property
                             </button>
                         </Link>
                     </motion.div>
 
+                    
                     {/* Statistics */}
                     <motion.div
                         initial={{ opacity: 0 }}

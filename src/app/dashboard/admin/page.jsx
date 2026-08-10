@@ -44,7 +44,7 @@ export default function AdminHomePage() {
                         <p className="text-sm text-gray-500 mt-2">Monitor your StayNest platform statistics.</p>
                     </div>
 
-                    <div className="badge badge-success badge-lg gap-2">
+                    <div className="badge badge-outline badge-success badge-lg gap-2">
                         <TrendingUp size={18} />
                         System Healthy
                     </div>

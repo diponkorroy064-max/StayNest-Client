@@ -15,7 +15,7 @@ export default function UserMenu({ user }) {
 
     return (
         <div className="flex items-center gap-4">
-            <Link
+            <Link className="font-semibold hover:text-primary"
                 href={user?.role === 'tenant' ? navLinks.tenant : user?.role === 'owner' ? navLinks.owner : navLinks.admin}>
                 Dashboard
             </Link>
