@@ -30,7 +30,7 @@ export const getBookingsByEmail = async (email) => {
 
 // 3. Update booking data---
 export const updateBookingStatus = async (bookingId, bookingStatus) => {
-    const res = await fetch(`${BASE_URL}/api/bookings/${bookingId}`, {
+    const res = await fetch(`${BASE_URL}/api/owner/${bookingId}/bookingStatus`, {
         method: "PATCH",
         headers: {
             "Content-Type": "application/json",

@@ -1,5 +1,4 @@
 "use client";
-import { useEffect, useState } from "react";
 import { Modal, Button, Input, TextField, Label, Surface } from "@heroui/react";
 import { toast } from "react-toastify";
 import { Edit } from "lucide-react";
@@ -7,28 +6,34 @@ import { useRouter } from "next/navigation";
 import { updateProperty } from "@/lib/api/owner/owner";
 
 
-export default function UpdatePropertyModal({ property }) {
+export default function UpdatePropertyModal({ property, setProperties }) {
     const router = useRouter();
 
     // console.log('property from update modal', property);
-    const { amenities, bathrooms, bedrooms, description, extraFeatures, location, ownerEmail, rentType, size, title, rentAmount,propertyType, images, _id} = property;
+    const { amenities, bathrooms, bedrooms, description, extraFeatures, location, ownerEmail, rentType, size, title, rentAmount, propertyType, images, _id } = property;
 
     const onSubmit = async (e) => {
         e.preventDefault()
 
         const formData = new FormData(e.currentTarget);
         const updateData = Object.fromEntries(formData.entries());
-        console.log("updatedData", updateData);
+        // console.log("updatedData", updateData);
 
         // const { data: tokenData } = await authClient.token();
         // console.log(tokenData);
         try {
             const data = await updateProperty(_id, updateData);
-            console.log(data);
 
-            if (data.modifiedCount > 0) {
-                router.push('/dashboard/owner/myProperties');
-                toast.success('Property updated successfully');
+            if (data.result.modifiedCount > 0) {
+                setProperties((prev) =>
+                    prev.map((item) =>
+                        item._id === _id
+                            ? { ...item, ...updateData }
+                            : item
+                    )
+                );
+
+                toast.success("Property updated successfully");
             }
         }
         catch (error) {
@@ -75,7 +80,7 @@ export default function UpdatePropertyModal({ property }) {
 
                                     <TextField name="rentAmount" variant="secondary" defaultValue={rentAmount}>
                                         <Label className="font-bold text-gray-700">Rent Amount</Label>
-                                        <Input type="number" name="rentAmount"/>
+                                        <Input type="number" name="rentAmount" />
                                     </TextField>
 
                                     <TextField name="propertyType" variant="secondary" defaultValue={propertyType}>
@@ -90,7 +95,7 @@ export default function UpdatePropertyModal({ property }) {
 
                                     <TextField name="ownerEmail" variant="secondary" defaultValue={ownerEmail}>
                                         <Label className="font-bold text-gray-700">Owner Email</Label>
-                                        <Input name="ownerEmail"/>
+                                        <Input name="ownerEmail" />
                                     </TextField>
 
                                     <TextField name="bathrooms" variant="secondary" defaultValue={bathrooms}>
@@ -116,7 +121,7 @@ export default function UpdatePropertyModal({ property }) {
                                         <Label className="font-bold text-gray-700">Property Size</Label>
                                         <Input name="size" />
                                     </TextField>
-                                    
+
                                     <Modal.Footer>
                                         <Button variant="secondary" slot="close"> Cancel</Button>
                                         <Button color="primary" slot="close" type="submit"> Save Changes</Button>

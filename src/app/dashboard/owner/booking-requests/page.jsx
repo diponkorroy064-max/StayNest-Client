@@ -25,7 +25,7 @@ export default function BookingRequestsPage() {
                 setLoading(true);
                 const response = await getAnalyticsByEmail(ownerEmail);
                 // console.log("response from owner booking request page", response);
-                setRequests(response);
+                setRequests(response?.bookings);
             } catch (err) {
                 toast.error("Failed to load rental applications queue.");
             } finally {
@@ -34,6 +34,8 @@ export default function BookingRequestsPage() {
         };
         fetchRequests();
     }, [ownerEmail]);
+    // console.log("requests from booking request page", requests);
+
 
 
     const handleActionUpdate = async (bookingId, updatedStatus) => {
@@ -56,6 +58,7 @@ export default function BookingRequestsPage() {
         }
         catch (err) { toast.error(err.message || "Failed to update booking status.") }
     };
+    // console.log("requests from booking request page", requests);
 
 
     if (loading) {

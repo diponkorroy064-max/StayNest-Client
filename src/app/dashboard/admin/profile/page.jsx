@@ -102,7 +102,7 @@ export default function TenantProfilePage() {
                         <div className="form-control">
                             <label className="label py-1"><span className="label-text font-bold text-xs text-neutral-400">Email Address</span></label>
                             <div className="relative">
-                                <Mail className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400" />
+                                <Mail className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-800" />
                                 <input type="email" value={profile?.email || ""} disabled
                                     className="input input-bordered w-full pl-10 rounded-xl font-semibold bg-base-200 cursor-not-allowed" required />
                             </div>

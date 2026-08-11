@@ -8,7 +8,6 @@ import DeleteUserModal from "@/components/admin/users/DeleteUserModal";
 import { getUsers } from "@/lib/api/admin/admin";
 
 
-
 export default function AllUsersPage() {
 
     const [users, setUsers] = useState([]);

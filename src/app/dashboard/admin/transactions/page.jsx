@@ -50,7 +50,7 @@ export default function AdminTransactionsPage() {
         <div className="min-h-screen">
 
             {/* Header */}
-            <div className="bg-base-100 rounded-3xl border border-base-300 p-6 shadow-sm mb-6 flex justify-between items-center">
+            <div className="bg-base-100 rounded-3xl border border-base-300 p-6 shadow-sm mb-6 flex justify-between items-center flex-wrap gap-3">
 
                 <div>
                     <h1 className="text-3xl font-black flex items-center gap-3">

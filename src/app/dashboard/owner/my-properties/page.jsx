@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { Edit, Building2, MapPin, DollarSign, RefreshCw } from "lucide-react";
+import { Building2, MapPin, DollarSign} from "lucide-react";
 import { toast } from "react-toastify";
 import { useSession } from "@/lib/auth-client";
 import Image from "next/image";
@@ -12,14 +12,11 @@ import { getPropertyByEmail } from "@/lib/api/owner/owner";
 export default function OwnerPropertiesTable() {
     const [properties, setProperties] = useState([]);
     const [loading, setLoading] = useState(true);
-
-    // const [selectedProperty, setSelectedProperty] = useState(null);
-    // const [isUpdateOpen, setIsUpdateOpen] = useState(false);
-
-
     const session = useSession();
+
     // console.log('session in owner my properties page', session);
     const currentOwnerEmail = session?.data?.user?.email;
+
 
     useEffect(() => {
         const fetchOwnerProperties = async () => {
@@ -36,16 +33,12 @@ export default function OwnerPropertiesTable() {
                 setLoading(false);
             }
         };
-        
+
         fetchOwnerProperties();
     }, [currentOwnerEmail]);
 
-    const handleUpdatePlaceholder = (property) => {
-        // setSelectedProperty(property);
-        // setIsUpdateOpen(true);
-    };
 
-    // Helper method to assign appropriate styles to the administrative verification status
+    // Helper method to assign appropriate styles to the administrative verification status---
     const getStatusStyle = (status) => {
         switch (status?.toLowerCase()) {
             case "approved":
@@ -66,7 +59,7 @@ export default function OwnerPropertiesTable() {
         );
     }
 
-    
+
     return (
         <div className="min-h-screen text-base-content">
             <div className="max-w-6xl mx-auto space-y-6">
@@ -84,7 +77,7 @@ export default function OwnerPropertiesTable() {
 
                     <div>
                         <h2 className="badge badge-xl badge-outline badge-primary tracking-tight ">Total Properties : {properties.length}</h2>
-                   </div>
+                    </div>
                 </div>
 
                 {/* Table Layout Container */}
@@ -146,21 +139,14 @@ export default function OwnerPropertiesTable() {
                                             {/* Action Items Column */}
                                             <td className="pr-6 text-right py-4">
                                                 <div className="flex justify-end gap-1.5">
-                                                    {/* <button
-                                                        onClick={() => handleUpdatePlaceholder(item)}
-                                                        
-                                                        title="Modify Property Parameters">
-                                                        
-                                                    </button> */}
-
                                                     <UpdatePropertyModal
-                                                        // isOpen={isUpdateOpen}
-                                                        // onOpenChange={setIsUpdateOpen}
                                                         property={item}
-                                                        // setProperties={setProperties}
-                                                    ></UpdatePropertyModal>
+                                                        setProperties={setProperties}
+                                                    />
 
-                                                    <DeletePropertyModal item={item} setProperties={setProperties}></DeletePropertyModal>
+                                                    <DeletePropertyModal item={item}
+                                                        setProperties={setProperties}
+                                                    />
                                                 </div>
                                             </td>
                                         </tr>

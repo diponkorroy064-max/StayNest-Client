@@ -3,10 +3,10 @@ import React, { useEffect, useState } from "react";
 import { BarChart3, Wallet, Users, Home, TrendingUp, ArrowUpRight, DollarSign } from "lucide-react";
 import { toast } from "react-toastify";
 import { useSession } from "@/lib/auth-client";
-import { getAnalyticsByEmail, getPropertyByEmail } from "@/lib/api/owner/owner";
+import { getAnalyticsByEmail } from "@/lib/api/owner/owner";
 
 
-export default function OwnerDashboardAnalytics() {
+export default function OwnerDashboardAnalytics(){
     const [loading, setLoading] = useState(true);
     const [totalProperties, setTotalProperties] = useState(0);
     const [totalBookings, setTotalBookings] = useState(0);
@@ -26,17 +26,15 @@ export default function OwnerDashboardAnalytics() {
 
             try {
                 setLoading(true);
-                const response = await getPropertyByEmail(ownerEmail);
-                // console.log("response", response);
-                setTotalProperties(response?.length);
-
                 const analyticsData = await getAnalyticsByEmail(ownerEmail);
-                // console.log('analytics', analytics);
-                setTotalBookings(analyticsData?.length);
-                setRecentLeaseRequests(analyticsData);
+                // console.log('get analytics by email', analyticsData);
+
+                setTotalBookings(analyticsData?.totalBookings);
+                setRecentLeaseRequests(analyticsData.bookings);
+                setTotalProperties(analyticsData?.totalProperties);
 
                 let amount = 0;
-                for (const item of analyticsData) {
+                for (const item of analyticsData.bookings) {
                     amount = (item.rentAmount || item.payAmount || 0) + amount;
                 }
                 setTotalRevenue(amount);
@@ -60,7 +58,7 @@ export default function OwnerDashboardAnalytics() {
 
     const stats = {
         totalRevenue,
-        activeLeases: 3,
+        activeLeases: totalProperties-totalBookings,
         totalProperties,
         totalBookings,
         monthlyTrends: [

@@ -1,7 +1,7 @@
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
 
-// get a single user---
+// get a single user in the every profile---
 export const getUserProfile = async (email) => {
     const res = await fetch(`${BASE_URL}/api/users/profile?email=${email}`);
 
@@ -12,7 +12,7 @@ export const getUserProfile = async (email) => {
 };
 
 
-// update user profile---
+// update user profile from each user profile---
 export const updateUserProfile = async (id, data) => {
     const res = await fetch(`${BASE_URL}/api/users/profile/${id}`,
         {

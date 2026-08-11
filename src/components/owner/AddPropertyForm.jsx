@@ -5,6 +5,7 @@ import { Home, MapPin, DollarSign, BedDouble, Bath, Maximize, Image as ImageIcon
 import { toast } from "react-toastify";
 import { useSession } from "@/lib/auth-client";
 import { useRouter } from "next/navigation";
+import { createProperty } from "@/lib/api/owner/owner";
 
 
 export default function AddPropertyForm() {
@@ -37,7 +38,7 @@ export default function AddPropertyForm() {
         }
     });
 
-    // Dynamic field array for custom specifications
+    // Dynamic field array for custom specifications---
     const { fields, append, remove } = useFieldArray({
         control,
         name: "extraFeatures"
@@ -56,6 +57,7 @@ export default function AddPropertyForm() {
     const session = useSession();
     const user = session?.data?.user;
     // console.log('user from addPropertyForm', user);
+
 
     const onSubmitForm = async (data) => {
         setLoading(false);
@@ -80,19 +82,16 @@ export default function AddPropertyForm() {
 
         try {
             setLoading(true);
-            const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/properties`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(propertyData),
-            });
+            const data = await createProperty(propertyData);
+            // console.log("add data from addPropertyForm", data);
 
-            if (res.ok) {
+            if (data.acknowledged) {
                 toast.success("Property listed successfully! Awaiting Admin approval.");
                 reset();
             } else {
                 toast.error("Failed to submit property. Try again.");
             }
-            router.push('/dashboard/owner/myProperties');
+            router.push('/dashboard/owner/my-properties');
         }
         catch (error) {
             console.error(error);
@@ -108,7 +107,7 @@ export default function AddPropertyForm() {
         <form onSubmit={handleSubmit(onSubmitForm)} className="max-w-4xl mx-auto bg-base-100 p-6 md:p-10 rounded-3xl shadow-xl border border-base-200 space-y-8 text-base-content">
 
             {/* Form Header */}
-            <div className="border-b border-base-300 pb-5">
+            <div className="border-b border-gray-400 pb-5">
                 <h2 className="text-2xl font-bold tracking-tight flex items-center gap-2 text-base-content">
                     <Home className="w-6 h-6 text-primary" /> List New Property
                 </h2>
@@ -116,7 +115,7 @@ export default function AddPropertyForm() {
             </div>
 
             {/* Section 1: Core Details */}
-            <div className="bg-base-200/40 p-5 rounded-2xl border border-base-200 space-y-4">
+            <div className="bg-base-200/40 p-5 rounded-2xl border border-gray-300 space-y-4">
                 <div className="flex items-center gap-2 mb-1 text-xs font-bold uppercase tracking-wider text-neutral-400">
                     <FileText className="w-4 h-4 text-primary" /> Core Information
                 </div>
@@ -147,7 +146,7 @@ export default function AddPropertyForm() {
             </div>
 
             {/* Section 2: Location & Logistics */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 bg-base-200/40 p-5 rounded-2xl border border-base-200">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 bg-base-200/40 p-5 rounded-2xl border border-gray-300">
                 <div className="col-span-1 md:col-span-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-neutral-400">
                     <MapPin className="w-4 h-4 text-primary" /> Logistics & Pricing
                 </div>
@@ -210,7 +209,7 @@ export default function AddPropertyForm() {
             </div>
 
             {/* Section 3: Specifications */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 bg-base-200/40 p-5 rounded-2xl border border-base-200">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 bg-base-200/40 p-5 rounded-2xl border border-gray-300">
                 <div className="col-span-1 md:col-span-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-neutral-400">
                     <Maximize className="w-4 h-4 text-primary" /> Physical Layout Specs
                 </div>
@@ -261,7 +260,7 @@ export default function AddPropertyForm() {
             </div>
 
             {/* Section 4: Media Assets */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 bg-base-200/40 p-5 rounded-2xl border border-base-200">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 bg-base-200/40 p-5 rounded-2xl border border-gray-300">
                 <div className="col-span-1 md:col-span-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-neutral-400">
                     <ImageIcon className="w-4 h-4 text-primary" /> Media Links
                 </div>
@@ -299,7 +298,7 @@ export default function AddPropertyForm() {
                 <label className="text-xs font-bold uppercase tracking-wider text-neutral-400 flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-primary" /> Core Amenities
                 </label>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-5 rounded-2xl bg-base-200/40 border border-base-200">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-5 rounded-2xl bg-base-200/40 border border-gray-300">
                     {standardAmenities.map((amenity) => {
                         const isChecked = selectedAmenities.includes(amenity);
                         return (
@@ -309,8 +308,7 @@ export default function AddPropertyForm() {
                                 className={`flex items-center gap-3 p-3 rounded-xl border transition-all duration-200 cursor-pointer select-none ${isChecked
                                     ? "bg-primary/10 border-primary/40 shadow-sm"
                                     : "bg-base-100 border-base-300 hover:border-neutral-400"
-                                    }`}
-                            >
+                                    }`}>
                                 <input
                                     type="checkbox"
                                     checked={isChecked}
@@ -333,15 +331,14 @@ export default function AddPropertyForm() {
                     <button
                         type="button"
                         onClick={() => append({ key: "", value: "" })}
-                        className="btn btn-sm btn-outline btn-primary rounded-xl font-bold px-4 text-xs normal-case"
-                    >
+                        className="btn btn-sm btn-outline btn-primary rounded-xl font-bold px-4 text-xs normal-case">
                         <Plus className="w-3.5 h-3.5" /> Add Specification
                     </button>
                 </div>
 
                 <div className="space-y-3 max-h-62.5 overflow-y-auto pr-1">
                     {fields.map((field, index) => (
-                        <div key={field.id} className="flex items-center gap-3 bg-base-200/20 p-2 rounded-xl border border-base-200">
+                        <div key={field.id} className="flex items-center gap-3 bg-base-200/20 p-2 rounded-xl border border-gray-300">
                             <input
                                 placeholder="Feature label (e.g., Floor)"
                                 className="input input-bordered input-md w-full rounded-xl bg-base-100 focus:outline-primary"
