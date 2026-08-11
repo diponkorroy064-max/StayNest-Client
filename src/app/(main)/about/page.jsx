@@ -10,7 +10,7 @@ import CTASection from "@/components/about/CTASection";
 
 export default function AboutPage() {
     return (
-        <div className="container mx-auto">
+        <div className="mx-auto">
             <AboutHero />
             <OurStory />
             <MissionVision />

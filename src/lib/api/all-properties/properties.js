@@ -9,6 +9,20 @@ export const getPropertiesData = async () => {
     return data;
 }
 
+
+// Get recently added properties---
+export const getRecentlyAddedProperties = async () => {
+    const res = await fetch(`${BASE_URL}/api/properties/recently-added`);
+    const data = await res.json();
+
+    if (!res.ok) {
+        throw new Error(data.message || "Failed to load recent properties");
+    }
+    return data;
+};
+
+
+
 export const getPropertyId = async (id) => {
     const res = await fetch(`${BASE_URL}/api/properties/${id}`);
 

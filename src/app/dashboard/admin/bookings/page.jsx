@@ -1,11 +1,12 @@
 "use client";
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { CalendarDays, Search, CheckCircle, XCircle, Eye, Home, CreditCard, User, CalendarHeartIcon } from "lucide-react";
+import { CalendarDays, Search, Eye, CreditCard, User, CalendarHeartIcon } from "lucide-react";
 import { getBookings } from "@/lib/api/all-properties/booking";
 import { toast } from "react-toastify";
 import { updatePropertyBookingStatus } from "@/lib/api/admin/admin";
 import Link from "next/link";
+
 
 export default function AdminAllBookingsPage() {
     const [search, setSearch] = useState("");
@@ -16,7 +17,6 @@ export default function AdminAllBookingsPage() {
         const fetchBookings = async () => {
             try {
                 const data = await getBookings();
-                // Ensure data is always an array to prevent .filter or .map crashes
                 setBookings(Array.isArray(data) ? data : []);
             } catch (error) {
                 toast.error(error.message || "Failed to load bookings");
@@ -28,7 +28,7 @@ export default function AdminAllBookingsPage() {
     }, []);
 
 
-    // -----------Filter bookings based on search term---
+    // Filter bookings based on search term---
     const filteredBookings = bookings.filter((booking) => {
         const propertyTerm = typeof booking.title === 'object' ? booking.title?.name : booking.title;
         const tenantTerm = typeof booking.tenantName === 'object' ? booking.tenantName?.name : booking.tenantName;

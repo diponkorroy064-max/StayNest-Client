@@ -1,6 +1,5 @@
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL
 
-
 // get analytics by email in owners dashboard--->home
 export const getAnalyticsByEmail = async (email) => {
     const res = await fetch(`${BASE_URL}/api/owner/analytics?email=${email}`);

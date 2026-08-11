@@ -1,13 +1,7 @@
 "use client";
-
 import { motion } from "framer-motion";
 import CountUp from "react-countup";
-import {
-    FaBuilding,
-    FaUsers,
-    FaMapMarkedAlt,
-    FaAward,
-} from "react-icons/fa";
+import { FaBuilding, FaUsers, FaMapMarkedAlt, FaAward} from "react-icons/fa";
 
 const stats = [
     {
@@ -60,7 +54,7 @@ export default function RentalStatistics() {
 
                     <p className="text-gray-600 mt-5 max-w-2xl mx-auto leading-8">
                         Thousands of renters and property owners trust StayNest every
-                        day. Here's a glimpse of our growing community.
+                        day. Here a glimpse of our growing community.
                     </p>
                 </div>
 

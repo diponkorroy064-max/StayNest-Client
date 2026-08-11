@@ -1,6 +1,6 @@
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
-// 1. Store Final Booking Pipeline Logs---
+// 1. Store Final Booking Pipeline Logs--->
 export const saveBookingInfo = async (bookingData) => {
     const res = await fetch(`${BASE_URL}/api/bookings`, {
         method: "POST",
@@ -16,9 +16,10 @@ export const saveBookingInfo = async (bookingData) => {
 };
 
 
-// 2. Getting Email based Booking data---
+
+// 2. Getting Email based Booking data in tenant dashboard--->home, my-bookings, payment-history---> 
 export const getBookingsByEmail = async (email) => {
-    const res = await fetch(`${BASE_URL}/bookings/byEmail?email=${email}`);
+    const res = await fetch(`${BASE_URL}/api/tenant/bookings?email=${email}`);
 
     const data = await res.json();
     if (!res.ok) {
@@ -28,7 +29,7 @@ export const getBookingsByEmail = async (email) => {
 };
 
 
-// 3. Update booking data---
+// 3. Update booking data--->
 export const updateBookingStatus = async (bookingId, bookingStatus) => {
     const res = await fetch(`${BASE_URL}/api/owner/${bookingId}/bookingStatus`, {
         method: "PATCH",
@@ -46,14 +47,13 @@ export const updateBookingStatus = async (bookingId, bookingStatus) => {
 };
 
 
-// get all bookings----
+// 4. get all bookings in admin dashboard--->users
 export const getBookings = async () => {
     const res = await fetch(`${BASE_URL}/api/admin/bookings`);
 
     if (!res.ok) {
         throw new Error("Failed to fetch bookings");
     }
-
     return await res.json();
 };
 

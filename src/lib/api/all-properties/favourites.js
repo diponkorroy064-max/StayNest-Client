@@ -17,13 +17,16 @@ export const addFavouriteProperty = async (data) => {
 }
 
 
+// Get favourites by email in tenant dashboard--->home,
 export const getFavouritesByEmail = async (email) => {
-    const res = await fetch(`${BASE_URL}/api/favourites/byEmail?email=${encodeURIComponent(email)}`);
+    const res = await fetch(`${BASE_URL}/api/tenant/favourites?email=${email}`);
     return await res.json();
 }
 
+
+// Remove favourite from tenant dashboard--->favourites
 export const removeFromFavorites = async (id) => {
-    const res = await fetch(`${BASE_URL}/api/favourites/${id}`, {
+    const res = await fetch(`${BASE_URL}/api/tenant/${id}`, {
         method: "DELETE",
         headers: {
             "Content-Type": "application/json"

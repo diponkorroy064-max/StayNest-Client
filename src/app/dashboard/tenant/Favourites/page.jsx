@@ -11,7 +11,7 @@ export default function TenantFavoritesPage() {
     const [favourites, setFavourites] = useState([]);
     const [loading, setLoading] = useState(true);
 
-    // Static session matching our prior user context profiles
+    // Static session matching our prior user context profiles---
     const session = useSession();
     const currentUserEmail = session?.data?.user?.email;
     // console.log("currentUserEmail", currentUserEmail);
@@ -38,7 +38,7 @@ export default function TenantFavoritesPage() {
 
 
     const handleRemove = async (favouriteId) => {
-        console.log("Deleting:", favouriteId);
+        // console.log("Deleting:", favouriteId);
 
         try {
             await removeFromFavorites(favouriteId);
@@ -97,7 +97,7 @@ export default function TenantFavoritesPage() {
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {favourites.map((fav) => (
+                                        {favourites.map((fav) => (
                                         <tr key={fav._id} className="border-b border-base-200 font-medium hover:bg-base-200/40 transition-colors">
                                             {/* Nested Property Target Profile Details */}
                                             <td className="py-4 pl-6">
@@ -143,8 +143,7 @@ export default function TenantFavoritesPage() {
                                                 <button
                                                     onClick={() => handleRemove(fav._id)}
                                                     className="btn btn-sm btn-outline btn-error font-bold normal-case rounded-xl gap-1"
-                                                    title="Remove execution binding"
-                                                >
+                                                    title="Remove execution binding">
                                                     <HeartCrack className="w-4 h-4" /> Remove
                                                 </button>
                                             </td>

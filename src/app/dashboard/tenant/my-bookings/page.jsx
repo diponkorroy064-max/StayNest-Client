@@ -33,7 +33,7 @@ export default function TenantBookingsPage() {
         }
     }, [currentUserEmail]);
 
-    // Style mapping for dynamic operational validation state
+    // Style mapping for dynamic operational validation state---
     const getBookingStatusStyle = (status) => {
         switch (status?.toLowerCase()) {
             case "confirmed":
@@ -90,7 +90,7 @@ export default function TenantBookingsPage() {
                                         <th>Booking Date</th>
                                         <th>Amount Paid</th>
                                         <th>Booking Status</th>
-                                        <th className="pr-6">Payment Status</th>
+                                        <th>Payment Status</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -122,7 +122,7 @@ export default function TenantBookingsPage() {
                                             {/* Amount Paid Column */}
                                             <td>
                                                 <div className="font-black text-primary flex items-center">
-                                                    ৳ {book.rentAmount || book.payAmount || "0"}
+                                                    ৳ {book.rentAmount || book.payAmount || book.amount}
                                                 </div>
                                             </td>
 
@@ -140,7 +140,6 @@ export default function TenantBookingsPage() {
                                                     ● {book.paymentStatus || "Unpaid"}
                                                 </span>
                                             </td>
-
                                         </tr>
                                     ))}
                                 </tbody>

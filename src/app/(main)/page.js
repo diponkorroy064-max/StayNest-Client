@@ -9,7 +9,7 @@ import WhyChooseUs from "@/components/home/WhyChooseUs";
 
 export default function Home() {
   return (
-    <div className="container mx-auto">
+    <div className="mx-auto">
       <Banner></Banner>
       <FeaturedProperties></FeaturedProperties>
       <RecentlyAdded></RecentlyAdded>

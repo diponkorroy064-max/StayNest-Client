@@ -1,12 +1,6 @@
 "use client";
-
 import { motion } from "framer-motion";
-import {
-    ShieldCheck,
-    Search,
-    Home,
-    Headphones,
-} from "lucide-react";
+import { ShieldCheck, Search, Home, Headphones} from "lucide-react";
 
 const features = [
     {

@@ -18,7 +18,7 @@ export default function TenantBookingHistoryPage() {
         try {
             setLoading(true);
             const data = await getBookingsByEmail(currentUserEmail);
-            // console.log("Rental history data fetched:", data);
+            console.log("Rental history data fetched:", data);
 
             setHistoryLogs(data || []);
         } catch (err) {
@@ -36,7 +36,7 @@ export default function TenantBookingHistoryPage() {
 
     // Calculate quick metrics based on historical listings array data--
     const totalSpent = historyLogs.reduce((acc, curr) => acc + Number(curr.payAmount || curr.rentAmount || 0), 0);
-    const totalStays = historyLogs.filter(log => log.bookingStatus?.toLowerCase() === "completed").length;
+    const totalStays = historyLogs.filter(log => log.bookingStatus === "Confirmed").length;
 
     if (loading) {
         return (
@@ -74,7 +74,7 @@ export default function TenantBookingHistoryPage() {
                         </div>
                         <div>
                             <p className="text-xs font-bold text-neutral-400 uppercase tracking-wider">Total Investment Logs</p>
-                            <h3 className="text-2xl font-black text-base-content mt-0.5">৳{totalSpent.toLocaleString()}</h3>
+                            <h3 className="text-2xl font-black text-base-content mt-0.5">৳ {totalSpent.toLocaleString()}</h3>
                         </div>
                     </div>
 
@@ -104,7 +104,7 @@ export default function TenantBookingHistoryPage() {
                                         <th>Duration Period</th>
                                         <th>Total Settled</th>
                                         <th>Operational Status</th>
-                                        <th className="pr-6">Security Check</th>
+                                        <th>Security Check</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -136,13 +136,13 @@ export default function TenantBookingHistoryPage() {
                                             {/* Amount Paid Column */}
                                             <td>
                                                 <div className="font-black text-primary flex items-center">
-                                                    ৳{log.payAmount || log.rentAmount || "0"}
+                                                    ৳ {log.payAmount || log.rentAmount || log.amount}
                                                 </div>
                                             </td>
 
                                             {/* Structural Status Flag */}
                                             <td>
-                                                <span className={`badge font-black text-[10px] py-2.5 px-3 rounded-xl border-none tracking-wider shadow-sm uppercase ${log.bookingStatus?.toLowerCase() === "completed" ? "badge-neutral text-neutral-content" : "badge-success text-white"
+                                                <span className={`badge font-black text-[10px] py-2.5 px-3 rounded-xl border-none tracking-wider shadow-sm uppercase ${log.bookingStatus === "Confirmed" ? "badge-success text-white" : "badge-warning text-white"
                                                     }`}>
                                                     {log.bookingStatus || "Completed"}
                                                 </span>
