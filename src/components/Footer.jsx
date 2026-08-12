@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { FaFacebookF, FaTwitter, FaInstagram, FaLinkedinIn, FaHeart} from "react-icons/fa";
 
+
 export default function Footer() {
     return (
         <footer className="bg-[#0F172A] text-gray-300">
@@ -27,46 +28,31 @@ export default function Footer() {
 
                         <ul className="space-y-3">
                             <li>
-                                <Link
-                                    href="/"
-                                    className="hover:text-[#f58f95] transition"
-                                >
+                                <Link href="/" className="hover:text-[#f58f95] transition">
                                     Home
                                 </Link>
                             </li>
 
                             <li>
-                                <Link
-                                    href="/pets"
-                                    className="hover:text-[#f58f95] transition"
-                                >
-                                    Pets
+                                <Link href="/allProperties" className="hover:text-[#f58f95] transition">
+                                    All Properties
                                 </Link>
                             </li>
 
                             <li>
-                                <Link
-                                    href="/adoption"
-                                    className="hover:text-[#f58f95] transition"
-                                >
-                                    Adopt
+                                <Link href="/" className="hover:text-[#f58f95] transition">
+                                    Dashboard
                                 </Link>
                             </li>
 
                             <li>
-                                <Link
-                                    href="/about"
-                                    className="hover:text-[#f58f95] transition"
-                                >
+                                <Link href="/about" className="hover:text-[#f58f95] transition">
                                     About
                                 </Link>
                             </li>
 
                             <li>
-                                <Link
-                                    href="/contact"
-                                    className="hover:text-[#f58f95] transition"
-                                >
+                                <Link href="/contact" className="hover:text-[#f58f95] transition">
                                     Contact
                                 </Link>
                             </li>

@@ -2,19 +2,21 @@ const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
 // 1. Store Final Booking Pipeline Logs--->
 export const saveBookingInfo = async (bookingData) => {
-    const res = await fetch(`${BASE_URL}/api/bookings`, {
+    const res = await fetch(`${BASE_URL}/api/tenant/bookings`, {
         method: "POST",
         headers: {
-            "Content-Type": "Application/json",
+            "Content-Type": "application/json",
         },
         body: JSON.stringify(bookingData),
     });
+    const data = await res.json();
     if (!res.ok) {
-        throw new Error("Property already exists in list.");
+        throw new Error(
+            data.message || `Booking failed. Status: ${res.status}`
+        );
     }
-    return await res.json();
+    return data;
 };
-
 
 
 // 2. Getting Email based Booking data in tenant dashboard--->home, my-bookings, payment-history---> 

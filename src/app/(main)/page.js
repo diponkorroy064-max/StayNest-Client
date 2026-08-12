@@ -12,8 +12,8 @@ export default function Home() {
     <div className="mx-auto">
       <Banner></Banner>
       <FeaturedProperties></FeaturedProperties>
-      <RecentlyAdded></RecentlyAdded>
       <WhyChooseUs></WhyChooseUs>
+      <RecentlyAdded></RecentlyAdded>
       <CustomerReviews></CustomerReviews>
       <TopLocations></TopLocations>
       <RentalStatistics></RentalStatistics>

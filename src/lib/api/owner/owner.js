@@ -61,7 +61,6 @@ export const updateProperty = async (id, updatedData) => {
 };
 
 
-
 // dalete property from owner dashboard--->My property
 export const deleteProperty = async (id) => {
     const res = await fetch(`${BASE_URL}/api/owner/${id}`, {

@@ -5,6 +5,7 @@ import { Heart } from "lucide-react";
 import { toast } from "react-toastify";
 import { addFavouriteProperty } from "@/lib/api/all-properties/favourites";
 
+
 export default function AddFavouriteDialog({ property, user }) {
     const [isOpen, setIsOpen] = useState(false);
     const [loading, setLoading] = useState(false);
@@ -37,13 +38,8 @@ export default function AddFavouriteDialog({ property, user }) {
                 currentUserEmail: user.email,
             };
 
-            // API request--
             await addFavouriteProperty(favouriteData);
-
-            // SUCCESS--
             toast.success("Property added to favourites!");
-
-            // CLOSE MODAL--
             setIsOpen(false);
         } catch (error) {
             console.error("Favourite error:", error);

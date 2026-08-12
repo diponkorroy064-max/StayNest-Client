@@ -1,10 +1,10 @@
 "use client";
 import React, { useState } from "react";
 import { Modal, Button, Input, TextField, Label, Surface } from "@heroui/react";
-import { Calendar, User, Phone, FileText } from "lucide-react";
+import { Calendar, User } from "lucide-react";
 import { useRouter } from "next/navigation";
-// import { saveBookingInfo } from "@/lib/api/booking";
 import { toast } from "react-toastify";
+import { saveBookingInfo } from "@/lib/api/all-properties/booking";
 
 
 export default function BookingModal({ property, currentUser }) {
@@ -17,29 +17,29 @@ export default function BookingModal({ property, currentUser }) {
 
     const handleFormSubmit = async (e) => {
         e.preventDefault();
+        if (isSubmitting) return;
         try {
             setIsSubmitting(true);
 
-            // const bookingRecord = {
-            //     propertyId: property?._id,
-            //     title: property?.title,
-            //     payAmount: property?.rentAmount,
-            //     tenantName: currentUser?.name,
-            //     tenantEmail: currentUser?.email,
-            //     moveInDate,
-            //     bookingDate: new Date().toISOString().split("T")[0],
-            //     contactNumber,
-            //     additionalNotes,
-            //     transactionId: "MOCK_TXN_" + Math.random().toString(36).substr(2, 9).toUpperCase(),
-            //     paymentStatus: "Unpaid",
-            //     bookingStatus: "Confirmed",
-            //     bookingDate: new Date().toISOString().split('T')[0]
-            // };
+            const bookingRecord = {
+                propertyId: property?._id,
+                title: property?.title,
+                payAmount: Number(property?.rentAmount),
+                tenantName: currentUser?.name,
+                tenantEmail: currentUser?.email,
+                moveInDate,
+                bookingDate: new Date().toISOString().split("T")[0],
+                contactNumber,
+                additionalNotes,
+                transactionId: "MOCK_TXN_" + Math.random().toString(36).substr(2, 9).toUpperCase(),
+                paymentStatus: "Paid",
+                bookingStatus: "Confirmed",
+                bookingDate: new Date().toISOString().split('T')[0]
+            };
 
-            // await saveBookingInfo(bookingRecord);
+            await saveBookingInfo(bookingRecord);
             toast.success("Booking info. Recorded!");
-            // router.push(`/dashboard/tenant/payment?amount=${property.rentAmount}&propertyId=${property._id}&title=${property.title}`);
-           
+
             router.push(`/dashboard/tenant/payment?amount=${property.rentAmount}&propertyId=${property._id}&title=${property.title}&moveInDate=${moveInDate}&contactNumber=${contactNumber}&additionalNotes=${additionalNotes}`);
         }
         catch (err) {
@@ -127,8 +127,12 @@ export default function BookingModal({ property, currentUser }) {
                                             Cancel
                                         </Button>
 
-                                        <Button color="primary" type="submit" className="font-bold">
-                                            Confirm Booking
+                                        <Button
+                                            color="primary"
+                                            type="submit"
+                                            className="font-bold"
+                                            isDisabled={isSubmitting}>
+                                            {isSubmitting ? "Booking..." : "Confirm Booking"}
                                         </Button>
                                     </Modal.Footer>
                                 </form>

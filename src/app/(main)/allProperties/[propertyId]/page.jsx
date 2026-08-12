@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { Heart, MapPin, BedDouble, Bath, Maximize, MessageSquare } from "lucide-react";
+import { MapPin, BedDouble, Bath, Maximize, MessageSquare, FileText } from "lucide-react";
 import { toast } from "react-toastify";
 import ReviewCard from "@/components/property-details/ReviewCard";
 import ReviewForm from "@/components/property-details/ReviewForm";
@@ -9,7 +9,6 @@ import BookingModal from "@/components/property-details/BookingModal";
 import { getPropertyId } from "@/lib/api/all-properties/properties";
 import { useSession } from "@/lib/auth-client";
 import Image from "next/image";
-import { addFavouriteProperty } from "@/lib/api/all-properties/favourites";
 import { getPropertyReviews, submitReview } from "@/lib/api/all-properties/review";
 import AddFavouriteDialog from "@/components/property-details/AddFavouriteDialog";
 
@@ -26,10 +25,8 @@ export default function PropertyDetailsPrivatePage() {
     const [property, setProperty] = useState(null);
     const [reviews, setReviews] = useState([]);
     const [loading, setLoading] = useState(true);
-    const [isBookModalOpen, setIsBookModalOpen] = useState(false);
-    const [processingBooking, setProcessingBooking] = useState(false);
 
-    
+
     useEffect(() => {
         if (!propertyId) return;
         const fetchAllData = async () => {
@@ -49,12 +46,7 @@ export default function PropertyDetailsPrivatePage() {
         fetchAllData();
     }, [propertyId]);
 
-
-    const handleBookingConfirmation = async (bookingDetails) => {
-        // console.log('bookingDetails', bookingDetails);
-    };
-
-
+    // review submit functionalities----->
     const handleReviewSubmit = async (reviewFormData) => {
         // console.log('reviewFormData', reviewFormData);
 
@@ -110,16 +102,8 @@ export default function PropertyDetailsPrivatePage() {
 
                             <div className="text-right">
                                 <p className="text-3xl font-black text-primary">${property.rentAmount}<span className="text-sm font-semibold text-neutral-400">/{property.rentType || "mo"}</span></p>
-                                {/* <button onClick={() => setIsBookModalOpen(true)} className="btn btn-primary mt-3 px-8 rounded-xl font-bold normal-case shadow-md">Book Property Now</button> */}
 
-                                <BookingModal
-                                    // isOpen={isBookModalOpen}
-                                    // onClose={() => setIsBookModalOpen(false)}
-                                    property={property}
-                                    currentUser={currentUser}
-                                // onConfirm={handleBookingConfirmation}
-                                // processing={processingBooking}
-                                />
+                                <BookingModal property={property} currentUser={currentUser}/>
                             </div>
                         </div>
 
@@ -129,7 +113,32 @@ export default function PropertyDetailsPrivatePage() {
                             <div className="flex flex-col items-center"><Maximize className="w-4 h-4 text-primary mb-0.5" />{property.size || "N/A"}</div>
                         </div>
                     </div>
+
+                    {/* Property Description */}
+                    <div className="mt-2 border-t border-gray-300 pt-6">
+                        <div className="flex items-center gap-2 mb-3">
+                            <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center">
+                                <FileText className="w-5 h-5 text-primary" />
+                            </div>
+
+                            <div>
+                                <h2 className="text-xl font-black tracking-tight">
+                                    About This Property
+                                </h2>
+                                <p className="text-xs text-neutral-400 font-medium">
+                                    Property overview and important details
+                                </p>
+                            </div>
+                        </div>
+
+                        <div className="bg-base-200/60 border border-gray-400 rounded-2xl p-5 md:p-6 shadow-md">
+                            <p className="text-sm md:text-base leading-7 md:leading-8 text-base-content/70 font-medium">
+                                {property.description}
+                            </p>
+                        </div>
+                    </div>
                 </div>
+
 
                 {/* Reviews Split Grid Structure */}
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -155,9 +164,6 @@ export default function PropertyDetailsPrivatePage() {
                         <ReviewForm onSubmit={handleReviewSubmit} />
                     </div>
                 </div>
-
-                {/* Extracted Booking Flow System Modal Wrapper */}
-
             </div>
         </div>
     );
