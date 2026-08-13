@@ -9,11 +9,25 @@ import { saveBookingInfo } from "@/lib/api/all-properties/booking";
 
 export default function BookingModal({ property, currentUser }) {
     const router = useRouter();
-
+    const [isOpen, setIsOpen] = useState(false);
     const [moveInDate, setMoveInDate] = useState("");
     const [contactNumber, setContactNumber] = useState("");
     const [additionalNotes, setAdditionalNotes] = useState("");
     const [isSubmitting, setIsSubmitting] = useState(false);
+
+
+    const handleBookingClick = () => {
+        if (!currentUser?.email) {
+            toast.warning("Please login first to book a property.");
+            return;
+        }
+        if (currentUser?.role?.toLowerCase() !== "tenant") {
+            toast.info("Only tenants can book a property.");
+            return;
+        }
+        setIsOpen(true);
+    };
+
 
     const handleFormSubmit = async (e) => {
         e.preventDefault();
@@ -53,11 +67,12 @@ export default function BookingModal({ property, currentUser }) {
 
     return (
         <Modal>
-            <Button className="btn btn-primary mt-3 px-8 rounded-xl font-bold normal-case shadow-md hover:btn-secondary">
+            <Button className="btn btn-primary mt-3 px-8 rounded-xl font-bold normal-case shadow-md hover:btn-secondary" onPress={handleBookingClick}>
                 Book Property Now
             </Button>
 
-            <Modal.Backdrop>
+            <Modal.Backdrop className="fixed inset-0 z-9999 flex items-center justify-center bg-black/60" isOpen={isOpen}
+                onOpenChange={setIsOpen}>
                 <Modal.Container placement="auto">
                     <Modal.Dialog>
                         <Modal.Header>

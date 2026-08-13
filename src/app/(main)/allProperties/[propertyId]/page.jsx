@@ -15,12 +15,16 @@ import AddFavouriteDialog from "@/components/property-details/AddFavouriteDialog
 
 export default function PropertyDetailsPrivatePage() {
     const { propertyId } = useParams();
-    // console.log("propertyId", propertyId);
-
+    console.log("propertyId", propertyId);
     const router = useRouter();
+
     const session = useSession();
     const currentUser = session?.data?.user;
-    // console.log("currentUser", currentUser);
+    console.log("currentUser", currentUser);
+
+    // if (!currentUser) {
+    //     redirect(`/login?redirect=/allProperties/${propertyId}`)
+    // }
 
     const [property, setProperty] = useState(null);
     const [reviews, setReviews] = useState([]);
@@ -29,6 +33,17 @@ export default function PropertyDetailsPrivatePage() {
 
     useEffect(() => {
         if (!propertyId) return;
+
+        // Wait until Better Auth finishes checking the session---
+        if (session?.isPending) {
+            return;
+        }
+
+        // No logged-in user---
+        if (!currentUser) {
+            router.replace(`/login?redirect=/allProperties/${propertyId}`);
+        }
+
         const fetchAllData = async () => {
             try {
                 setLoading(true);
@@ -44,7 +59,7 @@ export default function PropertyDetailsPrivatePage() {
             }
         };
         fetchAllData();
-    }, [propertyId]);
+    }, [propertyId, currentUser, session?.isPending, router]);
 
     // review submit functionalities----->
     const handleReviewSubmit = async (reviewFormData) => {
@@ -68,9 +83,29 @@ export default function PropertyDetailsPrivatePage() {
     };
     // console.log("reviews", reviews);
 
+    if (session?.isPending) {
+        return (
+            <div className="min-h-screen flex items-center justify-center">
+                <span className="loading loading-spinner loading-lg text-primary"></span>
+            </div>
+        );
+    }
 
-    if (loading) return <div className="min-h-screen flex items-center justify-center"><span className="loading loading-spinner loading-lg text-primary"></span></div>;
-    if (!property) return null;
+    if (!currentUser) {
+        return null;
+    }
+
+    if (loading) {
+        return (
+            <div className="min-h-screen flex items-center justify-center">
+                <span className="loading loading-spinner loading-lg text-primary"></span>
+            </div>
+        );
+    }
+
+    if (!property) {
+        return null;
+    }
 
 
     return (
@@ -103,7 +138,7 @@ export default function PropertyDetailsPrivatePage() {
                             <div className="text-right">
                                 <p className="text-3xl font-black text-primary">${property.rentAmount}<span className="text-sm font-semibold text-neutral-400">/{property.rentType || "mo"}</span></p>
 
-                                <BookingModal property={property} currentUser={currentUser}/>
+                                <BookingModal property={property} currentUser={currentUser} />
                             </div>
                         </div>
 

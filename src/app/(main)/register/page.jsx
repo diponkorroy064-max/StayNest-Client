@@ -15,8 +15,8 @@ const RegisterPage = () => {
     const [isShowPass, setIsShowPass] = useState(false);
     const router = useRouter();
 
-    // const searchParams = useSearchParams();
-    // const redirectTo = searchParams.get("redirect") || "/";
+    const searchParams = useSearchParams();
+    const redirectTo = searchParams.get("redirect") || "/";
 
     const onSubmit = async (e) => {
         e.preventDefault();
@@ -46,8 +46,8 @@ const RegisterPage = () => {
         }
         else if (data) {
             toast.success("Register successfull! Verify your Email...");
-            // router.push(redirectTo);
-            router.push("/login");
+            router.push(redirectTo);
+            // router.push("/login");
         }
     }
 
@@ -207,7 +207,7 @@ const RegisterPage = () => {
 
                     <h2 className="text-center text-gray-800">
                         Already have an account?
-                        <Link href={`/login`} className="ml-2 text-blue-500 font-bold hover:text-blue-300">
+                        <Link href={`/login?redirect=${redirectTo}`} className="ml-2 text-blue-500 font-bold hover:text-blue-300">
                             Sign In
                         </Link>
                     </h2>

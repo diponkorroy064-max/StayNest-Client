@@ -12,12 +12,11 @@ import { authClient } from '@/lib/auth-client';
 
 const SignInPage = () => {
     const [isShowPass, setIsShowPass] = useState(false);
-
-    // const searchParams = useSearchParams();
-    // const redirectTo = searchParams.get("redirect") || "/";
+    const router = useRouter();
+    const searchParams = useSearchParams();
+    const redirectTo = searchParams.get("redirect") || "/";
     // console.log("Redirect after sign in:", redirectTo);
 
-    const router = useRouter();
 
     const onSubmit = async (e) => {
         e.preventDefault();
@@ -37,8 +36,9 @@ const SignInPage = () => {
         }
         else if (data) {
             toast.success("Signed In successfull!")
-            // router.push(redirectTo);
-            router.push("/");
+            router.replace(redirectTo);
+            router.refresh();
+            // router.push("/");
         }
     }
 
@@ -159,7 +159,7 @@ const SignInPage = () => {
                         Do not have an account?
                         <Link
                             className="text-pink-500 font-bold ml-1 hover:text-pink-600"
-                            href={`/register`}>
+                            href={`/register?redirect=${redirectTo}`}>
                             Sign Up
                         </Link>
                     </h2>
