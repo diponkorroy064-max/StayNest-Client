@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
-import Image from "next/image";
 import { Avatar } from "@heroui/react";
 import ChangeUserRoleModal from "@/components/admin/users/ChangeUserRoleModal";
 import DeleteUserModal from "@/components/admin/users/DeleteUserModal";

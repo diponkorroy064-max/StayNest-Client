@@ -1,15 +1,10 @@
 "use client";
-
 import { useState } from "react";
-import {
-    Button,
-    Modal,
-    Select,
-    Label,
-    ListBox,
-} from "@heroui/react";
+import { Button, Modal, Select, Label, ListBox} from "@heroui/react";
 import { UserCog } from "lucide-react";
 import { updateUserRole } from "@/lib/api/admin/admin";
+import { toast } from "react-toastify";
+
 
 export default function ChangeUserRoleModal({ user, onSuccess }) {
     const [open, setOpen] = useState(false);
@@ -19,8 +14,8 @@ export default function ChangeUserRoleModal({ user, onSuccess }) {
     const handleChangeRole = async () => {
         try {
             setLoading(true);
-
             await updateUserRole(user._id, role);
+            toast.success("User role updated successfully");
 
             setOpen(false);
 
@@ -34,20 +29,14 @@ export default function ChangeUserRoleModal({ user, onSuccess }) {
         }
     };
 
+
     return (
         <Modal>
-            <Button
-                size="sm"
-                variant="primary"
-                onPress={() => setOpen(true)}
-            >
+            <Button size="sm" variant="primary" onPress={() => setOpen(true)}>
                 Change Role
             </Button>
 
-            <Modal.Backdrop
-                isOpen={open}
-                onOpenChange={setOpen}
-            >
+            <Modal.Backdrop isOpen={open} onOpenChange={setOpen}>
                 <Modal.Container placement="auto">
                     <Modal.Dialog className="sm:max-w-md">
 
@@ -92,11 +81,7 @@ export default function ChangeUserRoleModal({ user, onSuccess }) {
                                         New Role
                                     </Label>
 
-                                    <Select
-                                        className="w-full"
-                                        value={role}
-                                        onChange={(value) => setRole(value)}
-                                    >
+                                    <Select className="w-full" value={role} onChange={(value) => setRole(value)}>
                                         <Select.Trigger>
                                             <Select.Value />
                                             <Select.Indicator />
@@ -106,67 +91,41 @@ export default function ChangeUserRoleModal({ user, onSuccess }) {
 
                                             <ListBox>
 
-                                                <ListBox.Item
-                                                    id="tenant"
-                                                    textValue="Tenant"
-                                                >
+                                                <ListBox.Item id="tenant" textValue="Tenant">
                                                     <Label>
                                                         Tenant
                                                     </Label>
                                                 </ListBox.Item>
 
-                                                <ListBox.Item
-                                                    id="owner"
-                                                    textValue="Owner"
-                                                >
+                                                <ListBox.Item id="owner" textValue="Owner">
                                                     <Label>
                                                         Owner
                                                     </Label>
                                                 </ListBox.Item>
 
-                                                <ListBox.Item
-                                                    id="admin"
-                                                    textValue="Admin"
-                                                >
+                                                <ListBox.Item id="admin" textValue="Admin">
                                                     <Label>
                                                         Admin
                                                     </Label>
                                                 </ListBox.Item>
-
                                             </ListBox>
-
                                         </Select.Popover>
                                     </Select>
-
                                 </div>
-
                             </div>
-
                         </Modal.Body>
-
                         <Modal.Footer>
 
-                            <Button
-                                variant="secondary"
-                                onPress={() => setOpen(false)}
-                            >
+                            <Button variant="secondary" onPress={() => setOpen(false)}>
                                 Cancel
                             </Button>
 
-                            <Button
-                                onPress={handleChangeRole}
-                                isDisabled={
-                                    loading ||
-                                    role === user?.role
-                                }
-                            >
+                            <Button onPress={handleChangeRole} isDisabled={ loading || role === user?.role}>
                                 {loading
                                     ? "Updating..."
                                     : "Update Role"}
                             </Button>
-
                         </Modal.Footer>
-
                     </Modal.Dialog>
                 </Modal.Container>
             </Modal.Backdrop>
