@@ -1,11 +1,11 @@
+import { authHeaders } from "@/lib/core/server";
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL
+
 
 export const addFavouriteProperty = async (data) => {
     const res = await fetch(`${BASE_URL}/api/favourites`, {
         method: 'POST',
-        headers: {
-            "Content-Type": "application/json"
-        },
+        headers: authHeaders(true),
         body: JSON.stringify(data)
     })
 
@@ -28,9 +28,7 @@ export const getFavouritesByEmail = async (email) => {
 export const removeFromFavorites = async (id) => {
     const res = await fetch(`${BASE_URL}/api/tenant/${id}`, {
         method: "DELETE",
-        headers: {
-            "Content-Type": "application/json"
-        },
+        headers: authHeaders(true),
     });
 
     if (!res.ok) {

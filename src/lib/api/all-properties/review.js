@@ -1,12 +1,12 @@
+import { authHeaders } from "@/lib/core/server";
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
+
 
 // 1. Post New Review Feedback Record---
 export const submitReview = async (reviewData) => {
     const res = await fetch(`${BASE_URL}/api/review`, {
         method: "POST",
-        headers: {
-            "Content-Type": "Application/json",
-        },
+        headers: authHeaders(true),
         body: JSON.stringify(reviewData),
     });
 

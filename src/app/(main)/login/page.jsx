@@ -34,10 +34,22 @@ const SignInPage = () => {
         if (error) {
             toast.error("login In failed ." + error.message);
         }
-        else if (data) {
-            toast.success("Signed In successfull!")
-            router.replace(redirectTo);
-            router.refresh();
+
+        if (data) {
+            const { data: tokenData, error: tokenError } = await authClient.token();
+
+            if (tokenError) {
+                // console.error("JWT error:", tokenError);
+                toast.error("Could not generate authentication token.");
+                return;
+            };
+
+            // console.log("JWT:", tokenData.token);
+            localStorage.setItem("staynest_token", tokenData.token);
+            toast.success("Signed In successfull!");
+
+            router.push(redirectTo);
+            // router.refresh();
             // router.push("/");
         }
     }

@@ -1,3 +1,4 @@
+import { authHeaders } from "../core/server";
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
 
@@ -17,9 +18,7 @@ export const updateUserProfile = async (id, data) => {
     const res = await fetch(`${BASE_URL}/api/users/profile/${id}`,
         {
             method: "PATCH",
-            headers: {
-                "Content-Type": "Application/json",
-            },
+            headers: authHeaders(true),
             body: JSON.stringify(data),
         }
     );

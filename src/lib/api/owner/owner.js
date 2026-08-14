@@ -1,3 +1,4 @@
+import { authHeaders } from "@/lib/core/server";
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL
 
 // get analytics by email in owners dashboard--->home
@@ -27,9 +28,7 @@ export const getPropertyByEmail = async (email) => {
 export const createProperty = async (propertyData) => {
     const res = await fetch(`${BASE_URL}/api/owner`, {
         method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-        },
+        headers: authHeaders(true),
         body: JSON.stringify(propertyData),
     });
 
@@ -47,9 +46,7 @@ export const createProperty = async (propertyData) => {
 export const updateProperty = async (id, updatedData) => {
     const res = await fetch(`${BASE_URL}/api/owner/${id}`, {
         method: "PATCH",
-        headers: {
-            "Content-Type": "application/json",
-        },
+        headers: authHeaders(true),
         body: JSON.stringify(updatedData),
     });
 
@@ -65,9 +62,7 @@ export const updateProperty = async (id, updatedData) => {
 export const deleteProperty = async (id) => {
     const res = await fetch(`${BASE_URL}/api/owner/${id}`, {
         method: "DELETE",
-        headers: {
-            "Content-Type": "application/json",
-        },
+        headers: authHeaders(true),
     });
 
     if (!res.ok) {

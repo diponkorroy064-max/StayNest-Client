@@ -1,12 +1,13 @@
+import { authHeaders } from "@/lib/core/server";
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
+
 
 // 1. Store Final Booking Pipeline Logs--->
 export const saveBookingInfo = async (bookingData) => {
+
     const res = await fetch(`${BASE_URL}/api/tenant/bookings`, {
         method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-        },
+        headers: authHeaders(true),
         body: JSON.stringify(bookingData),
     });
     const data = await res.json();
@@ -35,9 +36,7 @@ export const getBookingsByEmail = async (email) => {
 export const updateBookingStatus = async (bookingId, bookingStatus) => {
     const res = await fetch(`${BASE_URL}/api/owner/${bookingId}/bookingStatus`, {
         method: "PATCH",
-        headers: {
-            "Content-Type": "application/json",
-        },
+        headers: authHeaders(true),
         body: JSON.stringify({ bookingStatus }),
     });
     const data = await res.json();

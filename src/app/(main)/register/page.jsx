@@ -23,7 +23,7 @@ const RegisterPage = () => {
 
         const formData = new FormData(e.currentTarget);
         const user = Object.fromEntries(formData.entries());
-        console.log("user from register", user);
+        // console.log("user from register", user);
 
         // const plan = role === "tenant" ? "tenant_free" : "owner_free";
 
@@ -47,6 +47,7 @@ const RegisterPage = () => {
         else if (data) {
             toast.success("Register successfull! Verify your Email...");
             router.push(redirectTo);
+            router.refresh();
             // router.push("/login");
         }
     }

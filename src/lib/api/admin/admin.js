@@ -1,38 +1,35 @@
+import { authHeaders } from "@/lib/core/server";
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
-// get all stats in admin dashboard page---
+
+// ***get all stats in admin dashboard page--->
 export const getAdminAnalytics = async () => {
     const res = await fetch(`${BASE_URL}/api/admin/analytics`);
-
     const data = await res.json();
 
     if (!res.ok) {
         throw new Error(data?.message || "Failed to fetch analytics");
     }
-
     return data;
 };
 
 
-// get all users in admin dashboard users page---
+//***get all users in admin dashboard users page--->
 export const getUsers = async () => {
     const res = await fetch(`${BASE_URL}/api/admin/users`);
 
     if (!res.ok) {
         throw new Error("Failed to fetch users");
     }
-
     return await res.json();
 };
 
 
-// update user role in admin dashboard users page---
+//***update user role in admin dashboard users page--->
 export const updateUserRole = async (id, role) => {
     const res = await fetch(`${BASE_URL}/api/admin/users/${id}/role`, {
         method: "PATCH",
-        headers: {
-            "Content-Type": "application/json",
-        },
+        headers: authHeaders(true),
         body: JSON.stringify({ role }),
     });
 
@@ -40,15 +37,15 @@ export const updateUserRole = async (id, role) => {
         const error = await res.json();
         throw new Error(error.message);
     }
-
     return await res.json();
 };
 
 
-// delete user in admin dashboard users page---
+//***delete user in admin dashboard users page--->
 export const deleteUser = async (id) => {
     const res = await fetch(`${BASE_URL}/api/admin/users/${id}`, {
         method: "DELETE",
+        headers: authHeaders(true),
     });
 
     if (!res.ok) {
@@ -59,7 +56,7 @@ export const deleteUser = async (id) => {
 };
 
 
-// get all properties in admin dashboard properties page--->
+//***get all properties in admin dashboard properties page--->
 export const getAllProperties = async () => {
     const res = await fetch(`${BASE_URL}/api/admin/properties`);
     if (!res.ok) {
@@ -70,14 +67,12 @@ export const getAllProperties = async () => {
 }
 
 
-// update property-status from admin dashboard properties page--->
+//***update property-status from admin dashboard properties page--->
 export const updatePropertyStatus = async (id, status, rejectionFeedback = "") => {
     const res = await fetch(`${BASE_URL}/api/admin/properties/${id}/status`,
         {
             method: "PATCH",
-            headers: {
-                "Content-Type": "application/json",
-            },
+            headers: authHeaders(true),
             body: JSON.stringify({
                 status,
                 rejectionFeedback,
@@ -92,16 +87,15 @@ export const updatePropertyStatus = async (id, status, rejectionFeedback = "") =
 };
 
 
-// delete properties from admin dashboard properties page--->
+//***delete properties from admin dashboard properties page--->
 export const deleteProperty = async (id) => {
     const res = await fetch(`${BASE_URL}/api/admin/properties/${id}`,
         {
             method: "DELETE",
+            headers: authHeaders(true),
         }
     );
-
     const data = await res.json();
-
     if (!res.ok) {
         throw new Error(
             data.message || "Failed to delete property"
@@ -111,17 +105,14 @@ export const deleteProperty = async (id) => {
 };
 
 
-
-// =========================================================
+//===========================================================
 // Mark property as booked in admin dashboard--->bookings
-// =========================================================
+//===========================================================
 export const updatePropertyBookingStatus = async( propertyId, bookingStatus) => {
     const res = await fetch(`${BASE_URL}/api/admin/properties/${propertyId}/booking-status`,
         {
             method: "PATCH",
-            headers: {
-                "Content-Type": "application/json",
-            },
+            headers: authHeaders(true),
             body: JSON.stringify({
                 bookingStatus,
             }),
@@ -133,8 +124,6 @@ export const updatePropertyBookingStatus = async( propertyId, bookingStatus) => 
     }
     return data;
 };
-
-
 
 
 
