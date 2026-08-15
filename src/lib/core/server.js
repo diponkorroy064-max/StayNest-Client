@@ -1,5 +1,3 @@
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
-
 const getToken = () => {
     if (typeof window === "undefined") {
         return null;

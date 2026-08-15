@@ -6,7 +6,7 @@ import { toast } from "react-toastify";
 import ReviewCard from "@/components/property-details/ReviewCard";
 import ReviewForm from "@/components/property-details/ReviewForm";
 import BookingModal from "@/components/property-details/BookingModal";
-import { getPropertyId } from "@/lib/api/all-properties/properties";
+import { getPropertyById } from "@/lib/api/all-properties/properties";
 import { useSession } from "@/lib/auth-client";
 import Image from "next/image";
 import { getPropertyReviews, submitReview } from "@/lib/api/all-properties/review";
@@ -47,7 +47,7 @@ export default function PropertyDetailsPrivatePage() {
         const fetchAllData = async () => {
             try {
                 setLoading(true);
-                const propertyData = await getPropertyId(propertyId);
+                const propertyData = await getPropertyById(propertyId);
                 // console.log("propertyData from property details page", propertyData);
                 const reviewsData = await getPropertyReviews(propertyId);
                 setProperty(propertyData);

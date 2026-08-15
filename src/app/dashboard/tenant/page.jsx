@@ -101,9 +101,6 @@ export default function TenantDashboardHome() {
         totalRentPaid,
         favoritesCount,
         recentBookings,
-
-        // Upcoming payment is not connected
-        // to your payment system yet.
         nextPayment: {
             amount: 0,
             dueDate: "N/A",
@@ -313,14 +310,10 @@ export default function TenantDashboardHome() {
                                     .slice(0, 3)
                                     .map((booking) => (
 
-                                        <div
-                                            key={booking._id}
-                                            className="p-4 bg-base-200 rounded-xl border border-base-300 flex flex-col sm:flex-row justify-between sm:items-center gap-3"
-                                        >
+                                        <div key={booking._id} className="p-4 bg-base-200 rounded-xl border border-base-300 flex flex-col sm:flex-row justify-between sm:items-center gap-3">
 
                                             {/* Booking Information */}
                                             <div>
-
                                                 <p className="font-bold text-base-content">
                                                     {booking.title ||
                                                         booking.propertyTitle ||
@@ -341,13 +334,11 @@ export default function TenantDashboardHome() {
                                                         ).toLocaleString()}
                                                     </p>
                                                 )}
-
                                             </div>
 
 
                                             {/* Booking Status */}
                                             <div>
-
                                                 {booking.bookingStatus === "Confirmed" ? (
                                                     <span className="badge badge-success text-white font-bold rounded-lg">
                                                         Confirmed

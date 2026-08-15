@@ -3,7 +3,7 @@ import { auth } from "../auth";
 import { redirect } from "next/navigation";
 
 
-//***calling get session on the server--->
+//***calling get session on the server----->
 export const getUserSession = async () => {
     const session = await auth.api.getSession({
         headers: await headers()
@@ -13,13 +13,13 @@ export const getUserSession = async () => {
 };
 
 
-//***getting token from session--->
-export const getUserToken = async () => {
-    const session = await auth.api.getSession({
-        headers: await headers()
-    })
-    return session?.session?.token || null;
-}
+//***getting token from session----->
+// export const getUserToken = async () => {
+//     const session = await auth.api.getSession({
+//         headers: await headers()
+//     })
+//     return session?.session?.token || null;
+// }
 
 
 export const requireRole = async (role) => {
