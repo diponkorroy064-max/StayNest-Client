@@ -6,7 +6,7 @@ StayNest is a modern rental property booking and management platform that connec
 
 ## 🚀 Live Demo
 
-* **Live:** https://staynest-six.vercel.app
+* **Live:** https://staynest-vert-beta.vercel.app
 * **Server:** https://github.com/diponkorroy064-max/StayNest-Server
 
 ---
